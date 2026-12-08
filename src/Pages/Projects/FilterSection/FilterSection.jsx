@@ -1,20 +1,138 @@
-const FilterSection = ({
-                           type = "blog",
-                           filters,
-                           setFilters,
-                           categories = [],
-                           projectTypes = [],
-                           projectCategories = [],
-                       }) => {
+
+import { Button } from "@/components/ui/button";
+import {
+    Sheet,
+    SheetClose,
+    SheetContent,
+    SheetDescription,
+    SheetFooter,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger,
+} from "@/components/ui/sheet";
+
+import { Filter, RotateCcw, X } from "lucide-react";
+
+const FilterFields = ({
+    type,
+    filters,
+    updateFilter,
+    handleReset,
+    categories,
+    projectTypes,
+    projectCategories,
+    idPrefix,
+}) => {
     const selectStyles =
-        "w-full bg-gray-50 dark:bg-slate-900 border-none ring-1 ring-gray-200 dark:ring-slate-800 focus:ring-2 focus:ring-primary rounded-none px-4 py-4 text-sm transition-all outline-none appearance-none cursor-pointer text-gray-900 dark:text-white";
+        "h-12 w-full appearance-none rounded-xl border border-border bg-background px-4 text-sm text-foreground shadow-sm outline-none transition-all duration-200 hover:border-primary/40 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20";
 
     const labelStyles =
-        "text-[10px] font-bold uppercase tracking-widest text-gray-400";
+        "text-xs font-semibold uppercase tracking-wider text-muted-foreground";
 
+    const renderSelect = (key, label, options, defaultLabel) => {
+        const id = `${idPrefix}-${key}`;
+
+        return (
+            <div className="flex flex-col gap-2" key={key}>
+                <label htmlFor={id} className={labelStyles}>
+                    {label}
+                </label>
+
+                <select
+                    id={id}
+                    className={selectStyles}
+                    value={filters[key] ?? ""}
+                    onChange={(event) =>
+                        updateFilter(key, event.target.value)
+                    }
+                >
+                    <option value="">{defaultLabel}</option>
+
+                    {options.map((option) => (
+                        <option key={option.id} value={option.id}>
+                            {option.name}
+                        </option>
+                    ))}
+                </select>
+            </div>
+        );
+    };
+
+    return (
+        <>
+            {type === "blog" ? (
+                <>
+                    {renderSelect(
+                        "status",
+                        "Status",
+                        [
+                            { id: "published", name: "Published" },
+                            { id: "draft", name: "Draft" },
+                        ],
+                        "All statuses",
+                    )}
+
+                    {renderSelect(
+                        "category",
+                        "Category",
+                        categories,
+                        "All categories",
+                    )}
+                </>
+            ) : (
+                <>
+                    {renderSelect(
+                        "project_type",
+                        "Project Type",
+                        projectTypes,
+                        "All types",
+                    )}
+
+                    {renderSelect(
+                        "project_category",
+                        "Project Category",
+                        projectCategories,
+                        "All categories",
+                    )}
+                </>
+            )}
+
+            {renderSelect(
+                "sort",
+                "Sort By",
+                [
+                    { id: "latest", name: "Latest" },
+                    { id: "oldest", name: "Oldest" },
+                    { id: "featured", name: "Featured" },
+                    { id: "not_featured", name: "Not Featured" },
+                ],
+                "Latest",
+            )}
+
+            <Button
+                type="button"
+                variant="outline"
+                onClick={handleReset}
+                className="h-12 w-full gap-2 rounded-xl border-border text-sm transition-colors hover:border-primary hover:text-primary"
+            >
+                <RotateCcw className="h-4 w-4" />
+                Reset filters
+            </Button>
+        </>
+    );
+};
+
+const FilterSection = ({
+    type = "blog",
+    filters,
+    setFilters,
+    categories = [],
+    projectTypes = [],
+    projectCategories = [],
+}) => {
     const updateFilter = (key, value) => {
-        setFilters((prev) => ({
-            ...prev,
+        setFilters((previous) => ({
+            ...previous,
             [key]: value,
         }));
     };
@@ -23,220 +141,137 @@ const FilterSection = ({
         setFilters(
             type === "blog"
                 ? {
-                    status: "",
-                    category: "",
-                    sort: "latest",
-                }
+                      status: "",
+                      category: "",
+                      sort: "latest",
+                  }
                 : {
-                    project_type: "",
-                    project_category: "",
-                    sort: "latest",
-                }
+                      project_type: "",
+                      project_category: "",
+                      sort: "latest",
+                  },
         );
     };
 
+    const activeFilterCount =
+        type === "blog"
+            ? Number(Boolean(filters.status)) +
+              Number(Boolean(filters.category))
+            : Number(Boolean(filters.project_type)) +
+              Number(Boolean(filters.project_category));
+
+    const sharedFields = {
+        type,
+        filters,
+        updateFilter,
+        handleReset,
+        categories,
+        projectTypes,
+        projectCategories,
+    };
+
     return (
-        <div className="relative z-30 -mt-24 px-6">
-            <div
-                className="
-                    mx-auto max-w-5xl
-                    border border-gray-100
-                    bg-white
-                    p-8
-                    shadow-[0_20px_50px_rgba(0,0,0,0.1)]
-                    dark:border-slate-800
-                    dark:bg-slate-950
-                    dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]
-                    md:p-12
-                "
-            >
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-4 items-end">
+        <section className="relative z-30 px-4 py-3 sm:px-6 md:-mt-24 md:py-0">
+            <div className="mx-auto max-w-5xl">
 
-                    {type === "blog" ? (
-                        <>
-                            {/* Status */}
-                            <div className="flex flex-col gap-2">
-                                <label className={labelStyles}>
-                                    Status
-                                </label>
+                {/* Mobile Filter */}
+                <div className="mb-5 flex items-center justify-between gap-4 md:hidden">
+                    <p className="text-sm text-muted-foreground">
+                        Find the right{" "}
+                        {type === "blog" ? "article" : "project"}
+                    </p>
 
-                                <select
-                                    className={selectStyles}
-                                    value={filters.status}
-                                    onChange={(e) =>
-                                        updateFilter(
-                                            "status",
-                                            e.target.value
-                                        )
-                                    }
-                                >
-                                    <option value="">
-                                        All
-                                    </option>
+                    <Sheet>
+                        <SheetTrigger asChild>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                className="relative h-11 gap-2 rounded-xl border-border px-5 shadow-sm transition-all hover:border-primary hover:text-primary"
+                            >
+                                <Filter className="h-4 w-4" />
+                                Filters
 
-                                    <option value="published">
-                                        Published
-                                    </option>
+                                {activeFilterCount > 0 && (
+                                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-primary-foreground">
+                                        {activeFilterCount}
+                                    </span>
+                                )}
+                            </Button>
+                        </SheetTrigger>
 
-                                    <option value="draft">
-                                        Draft
-                                    </option>
-                                </select>
-                            </div>
-
-                            {/* Blog Category */}
-                            <div className="flex flex-col gap-2">
-                                <label className={labelStyles}>
-                                    Category
-                                </label>
-
-                                <select
-                                    className={selectStyles}
-                                    value={filters.category}
-                                    onChange={(e) =>
-                                        updateFilter(
-                                            "category",
-                                            e.target.value
-                                        )
-                                    }
-                                >
-                                    <option value="">
-                                        All Categories
-                                    </option>
-
-                                    {categories.map((category) => (
-                                        <option
-                                            key={category.id}
-                                            value={category.id}
-                                        >
-                                            {category.name}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-                        </>
-                    ) : (
-                        <>
-                            {/* Project Type */}
-                            <div className="flex flex-col gap-2">
-                                <label className={labelStyles}>
-                                    Project Type
-                                </label>
-
-                                <select
-                                    className={selectStyles}
-                                    value={filters.project_type}
-                                    onChange={(e) =>
-                                        updateFilter(
-                                            "project_type",
-                                            e.target.value
-                                        )
-                                    }
-                                >
-                                    <option value="">
-                                        All Types
-                                    </option>
-
-                                    {projectTypes.map((item) => (
-                                        <option
-                                            key={item.id}
-                                            value={item.id}
-                                        >
-                                            {item.name}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-
-                            {/* Project Category */}
-                            <div className="flex flex-col gap-2">
-                                <label className={labelStyles}>
-                                    Project Category
-                                </label>
-
-                                <select
-                                    className={selectStyles}
-                                    value={filters.project_category}
-                                    onChange={(e) =>
-                                        updateFilter(
-                                            "project_category",
-                                            e.target.value
-                                        )
-                                    }
-                                >
-                                    <option value="">
-                                        All Categories
-                                    </option>
-
-                                    {projectCategories.map((item) => (
-                                        <option
-                                            key={item.id}
-                                            value={item.id}
-                                        >
-                                            {item.name}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-                        </>
-                    )}
-
-                    {/* Sort */}
-                    <div className="flex flex-col gap-2">
-                        <label className={labelStyles}>
-                            Sort By
-                        </label>
-
-                        <select
-                            className={selectStyles}
-                            value={filters.sort}
-                            onChange={(e) =>
-                                updateFilter(
-                                    "sort",
-                                    e.target.value
-                                )
-                            }
+                        <SheetContent
+                            side="right"
+                            className="flex h-dvh w-[min(90vw,400px)] flex-col gap-0 border-l border-border bg-background p-0 sm:max-w-[400px]"
                         >
-                            <option value="latest">
-                                Latest
-                            </option>
+                            {/* Header */}
+                            <SheetHeader className="shrink-0 border-b border-border px-6 py-6 text-left">
+                                <div className="flex items-center justify-between">
+                                    <div className="space-y-1.5">
+                                        <SheetTitle className="text-xl font-bold">
+                                            Filter{" "}
+                                            {type === "blog"
+                                                ? "Articles"
+                                                : "Projects"}
+                                        </SheetTitle>
 
-                            <option value="oldest">
-                                Oldest
-                            </option>
+                                        <SheetDescription className="text-sm">
+                                            Choose options to narrow down
+                                            your results.
+                                        </SheetDescription>
+                                    </div>
 
-                            <option value="featured">
-                                Featured
-                            </option>
+                                    <SheetClose asChild>
+                                        <Button
+                                            type="button"
+                                            variant="ghost"
+                                            size="icon"
+                                            className="h-9 w-9 shrink-0 rounded-full hover:bg-muted"
+                                            aria-label="Close filters"
+                                        >
+                                            <X className="h-5 w-5" />
+                                        </Button>
+                                    </SheetClose>
+                                </div>
+                            </SheetHeader>
 
-                            <option value="not_featured">
-                                Not Featured
-                            </option>
-                        </select>
+                            {/* Scrollable Filters */}
+                            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-6">
+                                <div className="space-y-6">
+                                    <FilterFields
+                                        {...sharedFields}
+                                        idPrefix="mobile-filter"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Sticky Footer */}
+                            <SheetFooter className="shrink-0 border-t border-border bg-background p-5">
+                                <SheetClose asChild>
+                                    <Button
+                                        type="button"
+                                        className="h-12 w-full rounded-xl font-semibold shadow-sm transition-all"
+                                    >
+                                        Show Results
+                                        {activeFilterCount > 0 &&
+                                            ` (${activeFilterCount})`}
+                                    </Button>
+                                </SheetClose>
+                            </SheetFooter>
+                        </SheetContent>
+                    </Sheet>
+                </div>
+
+                {/* Desktop Filter */}
+                <div className="hidden border border-border bg-card p-6 shadow-lg shadow-black/5 md:block md:p-8">
+                    <div className="grid items-end gap-5 md:grid-cols-4">
+                        <FilterFields
+                            {...sharedFields}
+                            idPrefix="desktop-filter"
+                        />
                     </div>
-
-                    {/* Reset */}
-                    <button
-                        type="button"
-                        onClick={handleReset}
-                        className="
-                            h-14
-                            bg-primary
-                            px-6
-                            text-xs
-                            font-bold
-                            uppercase
-                            tracking-widest
-                            text-primary-foreground
-                            transition
-                            hover:bg-primary/80
-                        "
-                    >
-                        Reset Filters
-                    </button>
                 </div>
             </div>
-        </div>
+        </section>
     );
 };
 

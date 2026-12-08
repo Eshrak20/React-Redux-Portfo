@@ -13,7 +13,6 @@ const FooterContact = () => {
 
   const email = settings.primary_email || COMPANY_EMAIL;
 
-  // Prefer primary phone, otherwise secondary, otherwise fallback
   const phone =
     settings.primary_phone || settings.secondary_phone || COMPANY_PHONE;
 
@@ -26,9 +25,11 @@ const FooterContact = () => {
   if (isLoading) {
     return (
       <div>
-        <h3 className="text-xl font-bold text-foreground">Contact</h3>
+        <h3 className="text-base font-semibold tracking-wide text-foreground">
+          Contact
+        </h3>
 
-        <div className="mt-6 space-y-5">
+        <div className="mt-5 space-y-4">
           <div className="h-12 animate-pulse rounded-lg bg-muted" />
           <div className="h-12 animate-pulse rounded-lg bg-muted" />
           <div className="h-12 animate-pulse rounded-lg bg-muted" />
@@ -41,26 +42,28 @@ const FooterContact = () => {
 
   return (
     <div>
-      <h3 className="text-xl font-bold text-foreground">Contact</h3>
+      <h3 className="text-base font-semibold tracking-wide text-foreground">
+        Contact
+      </h3>
 
-      <div className="mt-6 space-y-6">
+      <div className="mt-5 space-y-4">
         {/* Email */}
         <a
           href={gmailUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-start gap-4"
+          className="group flex items-start gap-3"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-            <Mail size={20} />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+            <Mail size={17} aria-hidden="true" />
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="min-w-0 pt-0.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               Email
             </p>
 
-            <p className="mt-1 break-all text-sm text-foreground transition-colors duration-300 group-hover:text-primary">
+            <p className="mt-0.5 break-all text-sm font-medium leading-5 text-foreground transition-colors duration-300 group-hover:text-primary">
               {email}
             </p>
           </div>
@@ -69,35 +72,37 @@ const FooterContact = () => {
         {/* Phone */}
         <a
           href={`tel:${phone.replace(/\s+/g, "")}`}
-          className="group flex items-start gap-4"
+          className="group flex items-start gap-3"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-            <Phone size={20} />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+            <Phone size={17} aria-hidden="true" />
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="min-w-0 pt-0.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               Phone
             </p>
 
-            <p className="mt-1 text-sm text-foreground transition-colors duration-300 group-hover:text-primary">
+            <p className="mt-0.5 text-sm font-medium leading-5 text-foreground transition-colors duration-300 group-hover:text-primary">
               {phone}
             </p>
           </div>
         </a>
 
         {/* Address */}
-        <div className="group flex items-start gap-4">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-            <MapPin size={20} />
+        <div className="group flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <MapPin size={17} aria-hidden="true" />
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="min-w-0 pt-0.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               Address
             </p>
 
-            <p className="mt-1 text-sm text-foreground">{address}</p>
+            <p className="mt-0.5 text-sm font-medium leading-5 text-foreground">
+              {address}
+            </p>
           </div>
         </div>
       </div>

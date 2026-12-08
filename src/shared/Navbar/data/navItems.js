@@ -1,5 +1,7 @@
 import {
     FolderOpen,
+    GraduationCap,
+    BadgeCheck,
     Home,
     Info,
     Mail,
@@ -22,6 +24,16 @@ export const navItems = [
     label: "Projects",
     path: "/projects",
     icon: FolderOpen,
+  },
+  {
+    label: "Courses",
+    path: "/courses",
+    icon: GraduationCap,
+  },
+  {
+    label: "Certifications",
+    path: "/certifications",
+    icon: BadgeCheck,
   },
   {
     label: "Testimonial",

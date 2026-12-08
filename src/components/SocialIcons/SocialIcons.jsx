@@ -6,11 +6,14 @@ const SocialIcons = ({
   className = "",
   buttonClassName = "",
   iconSize = 20,
+  socialLinks: providedLinks,
 }) => {
-  const { data, isLoading, isError } = useGetSocialLinksQuery();
+  const { data, isLoading, isError } = useGetSocialLinksQuery(undefined, {
+    skip: Array.isArray(providedLinks),
+  });
 
-  const socialLinks = data?.data ?? [];
-  if (isLoading || isError || !socialLinks.length) {
+  const socialLinks = providedLinks ?? data?.data ?? [];
+  if ((!providedLinks && (isLoading || isError)) || !socialLinks.length) {
     return null;
   }
 
@@ -29,7 +32,7 @@ const SocialIcons = ({
             aria-label={link.name ?? link.platform}
             whileHover={{ y: -3, scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className={`flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-card text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-lg ${buttonClassName}`}
+            className={`flex h-11 w-11 items-center justify-center  border border-primary/20 bg-card text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-lg ${buttonClassName}`}
           >
             <Icon size={iconSize} />
           </motion.a>

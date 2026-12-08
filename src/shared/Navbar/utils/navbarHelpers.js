@@ -7,27 +7,8 @@ export const isNavItemActive = ({
   return (
     pathname === item.path ||
     (item.path === "/projects" && projectMatch) ||
-    (item.path === "/blogs" && blogMatch)
+    (item.path === "/blogs" && blogMatch) ||
+    (item.path === "/courses" && pathname.startsWith("/courses")) ||
+    (item.path === "/certifications" && pathname.startsWith("/certifications"))
   );
-};
-
-export const getNavbarWidth = ({
-  screenWidth,
-  isDesktopScreen,
-  isLargeMonitor,
-  isScrolled,
-}) => {
-  if (!isDesktopScreen) {
-    return screenWidth < 640 ? "calc(100vw - 24px)" : "94%";
-  }
-
-  if (isScrolled) {
-    return isLargeMonitor ? "68%" : "78%";
-  }
-
-  return "85%";
-};
-
-export const getCurrentLogo = (isDarkMode, lightLogo, darkLogo) => {
-  return isDarkMode ? darkLogo : lightLogo;
 };

@@ -1,8 +1,8 @@
 import logoLight from "@/assets/title/eg1.png";
 import logoDark from "@/assets/title/eg2.png";
+import RichContent from "@/components/RichContent/RichContent.jsx";
 import SocialIcons from "@/components/SocialIcons/SocialIcons";
 import { useGetSettingsDataQuery } from "@/redux/api/homeApi";
-import RichContent from "@/components/RichContent/RichContent.jsx";
 
 const FooterBrand = () => {
   const { data, isLoading } = useGetSettingsDataQuery();
@@ -20,32 +20,32 @@ const FooterBrand = () => {
   const siteName = settings.site_name || "Eshrak";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-5">
       {/* Logo */}
       <div>
         {isLoading ? (
-          <div className="h-32 w-48 animate-pulse rounded-lg bg-muted" />
+          <div className="h-20 w-32 animate-pulse rounded-lg bg-muted sm:h-28 sm:w-44" />
         ) : (
           <>
             <img
               src={lightLogo}
               alt={`${siteName} Logo`}
-              className="h-44 w-auto -ml-9 dark:hidden"
+              className="h-24 w-auto object-contain object-left dark:hidden sm:h-32"
             />
 
             <img
               src={darkLogo}
               alt={`${siteName} Logo`}
-              className="hidden h-44 w-auto -ml-9 dark:block"
+              className="hidden h-24 w-auto object-contain object-left dark:block sm:h-32"
             />
           </>
         )}
       </div>
 
       {/* Description */}
-      <p className="max-w-md text-sm leading-7 text-muted-foreground">
-          <RichContent content={description} />
-      </p>
+      <div className="max-w-md text-xs leading-6 text-muted-foreground">
+        <RichContent content={description} />
+      </div>
 
       {/* Social Icons */}
       <SocialIcons />

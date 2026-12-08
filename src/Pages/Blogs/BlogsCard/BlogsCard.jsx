@@ -1,107 +1,104 @@
-import {ChevronRight} from "lucide-react";
-import {useState} from "react";
-import {Link, useLocation} from "react-router-dom";
+import { ChevronRight } from "lucide-react";
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
-import Title from "@/components/Title/Title";
 import Pagination from "@/components/Pagination/Pagination";
 
-import BlogCardUI from "./BlogCardUI";
+import BlogCarousel from "./BlogCarousel";
 import LanguageToggle from "./LanguageToggle";
 
-const BlogsCard = ({
-                       blogs = [],
-                       pagination,
-                       setPage,
-                       isFetching,
-                   }) => {
-    const location = useLocation();
-    const isHomePage = location.pathname === "/";
+const BlogsCard = ({ blogs = [], pagination, page, setPage, isFetching }) => {
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
 
-    const [language, setLanguage] = useState("bn");
+  const [language, setLanguage] = useState("bn");
 
-    // Show only first 6 blogs on Home page
-    const displayedBlogs = isHomePage
-        ? blogs.slice(0, 6)
-        : blogs;
+  // Show only first 6 blogs on homepage.
+  const displayedBlogs = isHomePage ? blogs.slice(0, 6) : blogs;
 
-    return (
-        <section className="py-16 bg-background">
-            <div className="container mx-auto px-6 md:px-8 lg:px-12">
+  return (
+    <section
+      className={
+        isHomePage
+          ? " dark:bg-background overflow-hidden  pb-12 pt-3 sm:py-14 lg:py-16"
+          : "bg-background overflow-hidden dark:bg-background pb-12 pt-3 sm:py-14 lg:py-16"
+      }
+    >
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Top Controls */}
+        <div className="mb-6 flex items-center justify-between gap-3">
+          {/* Language Toggle */}
+          <LanguageToggle language={language} onChange={setLanguage} />
 
-                {/* Header */}
-                <div className="text-center mb-12">
-                    <Title name="My Writes"/>
-                </div>
+          {/* View All */}
+          {isHomePage && (
+            <Link
+              to="/blogs"
+              className="
+        group inline-flex shrink-0 items-center gap-1.5
+        rounded-full border border-primary/20
+        bg-primary/5 px-3 py-2
+        text-xs sm:text-sm font-semibold text-primary
+        transition-all duration-300
+        hover:border-primary hover:bg-primary hover:text-white
+      "
+            >
+              {language === "bn" ? "সব ব্লগ দেখুন" : "View All Blogs"}
 
-                <LanguageToggle
-                    language={language}
-                    onChange={setLanguage}
-                />
+              <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          )}
+        </div>
 
-                {/* View All */}
-                {isHomePage && (
-                    <div className="flex justify-end mb-8">
-                        <Link
-                            to="/blogs"
-                            className="inline-flex items-center gap-2 text-primary font-medium transition-all hover:gap-3"
-                        >
-                            {language === "bn"
-                                ? "সব ব্লগ দেখুন"
-                                : "View All Blogs"}
+        {/* Loading */}
+        {isFetching && !isHomePage && (
+          <div
+            role="status"
+            className="py-5 text-center text-sm text-muted-foreground"
+          >
+            {language === "bn" ? "ব্লগ লোড হচ্ছে..." : "Loading blogs..."}
+          </div>
+        )}
 
-                            <ChevronRight className="w-4 h-4"/>
-                        </Link>
-                    </div>
-                )}
+        {/* Blog Content */}
+        {displayedBlogs.length > 0 ? (
+          <div aria-busy={isFetching && !isHomePage} className="mt-5">
+            <BlogCarousel
+              key={`${page ?? "home"}-${displayedBlogs
+                .map((blog) => blog.id ?? blog.slug)
+                .join(",")}`}
+              blogs={displayedBlogs}
+              language={language}
+            />
+          </div>
+        ) : (
+          <div className="rounded-sm border border-dashed border-border px-4 py-16 text-center sm:py-24">
+            <h3 className="text-xl font-semibold text-foreground">
+              {language === "bn"
+                ? "এখনো কোনো ব্লগ প্রকাশ করা হয়নি"
+                : "No Blogs Available"}
+            </h3>
 
-                {/* Loading */}
-                {isFetching && !isHomePage && (
-                    <div className="text-center py-4 text-muted-foreground">
-                        Loading blogs...
-                    </div>
-                )}
+            <p className="mt-2 text-sm text-muted-foreground">
+              {language === "bn"
+                ? "শীঘ্রই নতুন ব্লগ প্রকাশ করা হবে।"
+                : "New articles will be published soon."}
+            </p>
+          </div>
+        )}
 
-                {/* Blog Grid */}
-                {displayedBlogs.length > 0 ? (
-                    <div className="grid gap-7 sm:grid-cols-2 xl:grid-cols-3 mt-7">
-                        {displayedBlogs.map((blog, index) => (
-                            <BlogCardUI
-                                key={blog.id}
-                                blog={blog}
-                                language={language}
-                                index={index}
-                            />
-                        ))}
-                    </div>
-                ) : (
-                    <div className="py-24 text-center border border-dashed rounded-2xl">
-                        <h3 className="text-xl font-semibold text-foreground">
-                            {language === "bn"
-                                ? "এখনো কোনো ব্লগ প্রকাশ করা হয়নি"
-                                : "No Blogs Available"}
-                        </h3>
-
-                        <p className="mt-2 text-muted-foreground">
-                            {language === "bn"
-                                ? "শীঘ্রই নতুন ব্লগ প্রকাশ করা হবে।"
-                                : "New articles will be published soon."}
-                        </p>
-                    </div>
-                )}
-
-                {/* Pagination Info */}
-                {!isHomePage && (
-                    <Pagination
-                        pagination={pagination}
-                        setPage={setPage}
-                        isFetching={isFetching}
-                        label="blogs"
-                    />
-                )}
-
-            </div>
-        </section>
-    );
+        {/* Pagination */}
+        {!isHomePage && (
+          <Pagination
+            pagination={pagination}
+            setPage={setPage}
+            isFetching={isFetching}
+            label="blogs"
+          />
+        )}
+      </div>
+    </section>
+  );
 };
 
 export default BlogsCard;
