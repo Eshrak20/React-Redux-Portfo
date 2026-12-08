@@ -2,10 +2,11 @@ import aboutBg from "@/assets/BannerImages/mainB.jpg";
 import CommonBanner from "@/components/commonBanner/commonBanner";
 import MiniAboutSkeleton from "@/components/skeletons/MiniAboutSkeleton";
 import { useGetAboutQuery } from "@/redux/api/aboutApi";
-import { useGetGalleryImageQuery } from "@/redux/api/galleryApi";
+import { useGetGalleryImageQuery, useGetGalleryVideoQuery } from "@/redux/api/galleryApi";
 import { useGetHomeMetricsQuery } from "@/redux/api/homeApi";
 import { useEffect } from "react";
 import Gallery from "./Gallery/Gallery";
+import GalleryVideos from "./Gallery/GalleryVideos";
 import DesktopManagment from "./Management/DesktopManagment";
 import Management from "./Management/Management";
 import MiniAbout from "./MiniAbout/MiniAbout";
@@ -23,6 +24,7 @@ const About = () => {
   const { data: homeSectionData, isLoading: homeSectionLoading } =
     useGetHomeMetricsQuery();
   const { data: galleryImageData } = useGetGalleryImageQuery();
+  const { data: galleryVideoData } = useGetGalleryVideoQuery();
 
   return (
     <>
@@ -49,6 +51,7 @@ const About = () => {
   <Management />
 </div>
         <Gallery galleryImageData={galleryImageData?.data} />
+        <GalleryVideos galleryVideoData={galleryVideoData?.data} pageSize={6} />
         <Missions about={about?.data[0]} aboutLoading={aboutLoading} />
       </div>
     </>

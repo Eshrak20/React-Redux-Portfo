@@ -1,12 +1,11 @@
 import {
-    FolderOpen,
-    GraduationCap,
-    BadgeCheck,
-    Home,
-    Info,
-    Mail,
-    MessageSquare,
-    Newspaper,
+  BadgeCheck,
+  FolderOpen,
+  Home,
+  Info,
+  Mail,
+  MessageSquare,
+  Newspaper
 } from "lucide-react";
 
 export const navItems = [
@@ -25,11 +24,11 @@ export const navItems = [
     path: "/projects",
     icon: FolderOpen,
   },
-  {
-    label: "Courses",
-    path: "/courses",
-    icon: GraduationCap,
-  },
+  // {
+  //   label: "Courses",
+  //   path: "/courses",
+  //   icon: GraduationCap,
+  // },
   {
     label: "Certifications",
     path: "/certifications",

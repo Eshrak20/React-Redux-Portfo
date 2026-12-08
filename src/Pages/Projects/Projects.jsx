@@ -16,8 +16,10 @@ const Projects = () => {
   const [page, setPage] = useState(1);
 
   const [filters, setFilters] = useState({
+    search: "",
     project_type: "",
     project_category: "",
+    is_featured: "",
     sort: "latest",
   });
 
@@ -33,7 +35,7 @@ const Projects = () => {
    */
   useEffect(() => {
     setPage(1);
-  }, [filters.project_type, filters.project_category, filters.sort]);
+  }, [filters.search, filters.project_type, filters.project_category, filters.is_featured, filters.sort]);
 
   /*
    * Fetch projects from backend.
@@ -42,9 +44,13 @@ const Projects = () => {
     page,
     per_page: 6,
 
+    search: filters.search.trim() || undefined,
+
     project_type: filters.project_type || undefined,
 
     project_category: filters.project_category || undefined,
+
+    is_featured: filters.is_featured || undefined,
 
     sort: filters.sort || undefined,
   });
@@ -66,10 +72,10 @@ const Projects = () => {
         id: "mobile",
         name: formatName("mobile"),
       },
-      {
-        id: "desktop",
-        name: formatName("desktop"),
-      },
+      // {
+      //   id: "desktop",
+      //   name: formatName("desktop"),
+      // },
       {
         id: "api",
         name: formatName("api"),

@@ -1,6 +1,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import SectionHeader from "@/components/SectionHeader/SectionHeader";
 
 import ProjectCarousel from "./ProjectCarousel";
 
@@ -14,30 +15,13 @@ const HomeProjects = ({ projects = [] }) => {
         >
             <div className="mx-auto max-w-7xl">
 
-                {/* Section Header */}
-                <div className="
-                    mb-9 flex flex-col gap-5 border-b border-border pb-7
-                    sm:mb-10 sm:flex-row sm:items-end sm:justify-between
-                ">
-                    <div className="max-w-2xl">
-                        <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                            My Work
-                        </span>
-
-                        <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                            Projects that solve
-                            <span className="text-primary">
-                                {" "}real problems.
-                            </span>
-                        </h2>
-
-                        <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-                            A selection of useful products and experiments
-                            built with thoughtful engineering.
-                        </p>
-                    </div>
-
-                    <Link
+                <SectionHeader
+                    eyebrow="My Work"
+                    title="Projects that solve"
+                    highlight="real problems."
+                    description="A selection of useful products and experiments built with thoughtful engineering."
+                    action={(
+                      <Link
                         to="/projects"
                         className="
                             group inline-flex min-h-10 shrink-0 items-center
@@ -48,7 +32,7 @@ const HomeProjects = ({ projects = [] }) => {
                             focus-visible:outline-none focus-visible:ring-2
                             focus-visible:ring-primary sm:self-auto
                         "
-                    >
+                      >
                         View all projects
 
                         <ArrowUpRight
@@ -56,8 +40,9 @@ const HomeProjects = ({ projects = [] }) => {
                             size={17}
                             className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         />
-                    </Link>
-                </div>
+                      </Link>
+                    )}
+                />
 
                 {/* Projects */}
                 {featuredProjects.length > 0 ? (

@@ -40,6 +40,7 @@ const Blogs = () => {
   }, []);
 
   const [filters, setFilters] = useState({
+    search: "",
     status: "",
     category: "",
     sort: "latest",
@@ -48,6 +49,7 @@ const Blogs = () => {
   const { data, isLoading, isFetching } = useGetBlogsQuery({
     page,
     perPage,
+    search: filters.search.trim(),
     status: filters.status,
     category: filters.category,
     sort: filters.sort,

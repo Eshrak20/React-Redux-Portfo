@@ -6,8 +6,10 @@ export const projectApi = baseApi.injectEndpoints({
       query: ({
                 page = 1,
                 per_page = 6,
+                search,
                 project_type,
                 project_category,
+                is_featured,
                 sort,
               } = {}) => ({
         url: "/projects",
@@ -17,12 +19,20 @@ export const projectApi = baseApi.injectEndpoints({
           page,
           per_page,
 
+          ...(search && {
+            search,
+          }),
+
           ...(project_type && {
             project_type,
           }),
 
           ...(project_category && {
             project_category,
+          }),
+
+          ...(is_featured !== undefined && is_featured !== "" && {
+            is_featured,
           }),
 
           ...(sort && {

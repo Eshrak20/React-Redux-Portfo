@@ -3,6 +3,7 @@ import HomeProjectsSkeleton from "@/components/skeletons/HomeProjectsSkeleton";
 import HomeServiceSkeleton from "@/components/skeletons/HomeServiceSkeleton";
 import HomeTestimonialSkeleton from "@/components/skeletons/HomeTestimonialSkeleton";
 import { useGetBlogsQuery } from "@/redux/api/blogApi";
+import { useGetGalleryVideoQuery } from "@/redux/api/galleryApi";
 import { useGetServiceQuery } from "@/redux/api/homeApi";
 import { useGetAllProjectsQuery } from "@/redux/api/projectApi";
 import { useGetTestimonialQuery } from "@/redux/api/testimonialApi";
@@ -11,6 +12,7 @@ import BlogsCard from "../Blogs/BlogsCard/BlogsCard";
 import HomeBanner from "./HomeBanner/HomeBanner";
 import HomeClients from "./HomeClients/HomeClients";
 import HomeProjects from "./HomeProjects/HomeProjects";
+import GalleryVideos from "../About/Gallery/GalleryVideos";
 import HomeService from "./HomeService/HomeService";
 import HomeEducation from "./HomeEducation/HomeEducation";
 import TestimonialSection from "./HomeTestimonial/TestimonialSection";
@@ -34,6 +36,7 @@ const Home = () => {
     useGetTestimonialQuery();
 
   const { data: blogsData, isLoading: blogLoading } = useGetBlogsQuery();
+  const { data: galleryVideoData } = useGetGalleryVideoQuery();
 
   return (
     <div className="w-full ">
@@ -52,6 +55,7 @@ const Home = () => {
       ) : (
         <HomeProjects projects={projectsData.data} />
       )}
+      <GalleryVideos galleryVideoData={galleryVideoData?.data} />
       <Tech />
       <HomeEducation />
       {blogLoading || !blogsData?.data ? (

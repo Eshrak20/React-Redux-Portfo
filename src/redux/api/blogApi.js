@@ -6,6 +6,7 @@ export const blogApi = baseApi.injectEndpoints({
             query: ({
                         page = 1,
                         perPage = 20,
+                        search = "",
                         status = "",
                         category = "",
                         sort = "latest",
@@ -14,6 +15,10 @@ export const blogApi = baseApi.injectEndpoints({
 
                 params.set("page", page);
                 params.set("per_page", perPage);
+
+                if (search) {
+                    params.set("search", search);
+                }
 
                 if (status) {
                     params.set("status", status);

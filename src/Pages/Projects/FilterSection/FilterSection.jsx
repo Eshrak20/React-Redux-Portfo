@@ -11,7 +11,7 @@ import {
     SheetTrigger,
 } from "@/components/ui/sheet";
 
-import { Filter, RotateCcw, X } from "lucide-react";
+import { Filter, RotateCcw, Search, X } from "lucide-react";
 
 const FilterFields = ({
     type,
@@ -28,6 +28,31 @@ const FilterFields = ({
 
     const labelStyles =
         "text-xs font-semibold uppercase tracking-wider text-muted-foreground";
+
+    const isProject = type === "project";
+    const searchField = (
+        <div className="flex flex-col gap-2 md:col-span-2 lg:col-span-2">
+            <label htmlFor={`${idPrefix}-search`} className={labelStyles}>
+                Search {isProject ? "projects" : "articles"}
+            </label>
+            <div className="relative">
+                <Search
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+                    size={17}
+                />
+                <input
+                    id={`${idPrefix}-search`}
+                    name="search"
+                    type="search"
+                    value={filters.search ?? ""}
+                    onChange={(event) => updateFilter("search", event.target.value)}
+                    placeholder={isProject ? "Search by name or description..." : "Search articles..."}
+                    className={`${selectStyles} pl-11`}
+                />
+            </div>
+        </div>
+    );
 
     const renderSelect = (key, label, options, defaultLabel) => {
         const id = `${idPrefix}-${key}`;
@@ -60,6 +85,8 @@ const FilterFields = ({
 
     return (
         <>
+            {searchField}
+
             {type === "blog" ? (
                 <>
                     {renderSelect(
@@ -94,6 +121,16 @@ const FilterFields = ({
                         projectCategories,
                         "All categories",
                     )}
+
+                    {/* {renderSelect(
+                        "is_featured",
+                        "Featured",
+                        [
+                            { id: "true", name: "Featured only" },
+                            { id: "false", name: "Not featured" },
+                        ],
+                        "All projects",
+                    )} */}
                 </>
             )}
 
@@ -141,13 +178,16 @@ const FilterSection = ({
         setFilters(
             type === "blog"
                 ? {
+                      search: "",
                       status: "",
                       category: "",
                       sort: "latest",
                   }
                 : {
+                      search: "",
                       project_type: "",
                       project_category: "",
+                      is_featured: "",
                       sort: "latest",
                   },
         );
@@ -155,10 +195,12 @@ const FilterSection = ({
 
     const activeFilterCount =
         type === "blog"
-            ? Number(Boolean(filters.status)) +
+            ? Number(Boolean(filters.search)) +
+              Number(Boolean(filters.status)) +
               Number(Boolean(filters.category))
             : Number(Boolean(filters.project_type)) +
-              Number(Boolean(filters.project_category));
+              Number(Boolean(filters.project_category)) +
+              Number(Boolean(filters.is_featured));
 
     const sharedFields = {
         type,
@@ -263,7 +305,7 @@ const FilterSection = ({
 
                 {/* Desktop Filter */}
                 <div className="hidden border border-border bg-card p-6 shadow-lg shadow-black/5 md:block md:p-8">
-                    <div className="grid items-end gap-5 md:grid-cols-4">
+                    <div className="grid items-end gap-5 md:grid-cols-2 lg:grid-cols-6">
                         <FilterFields
                             {...sharedFields}
                             idPrefix="desktop-filter"
