@@ -2,6 +2,8 @@ import About from "@/Pages/About/About";
 import Blogs from "@/Pages/Blogs/Blogs";
 import MainBlog from "@/Pages/Blogs/DetBlogs/MainBlog";
 import Contact from "@/Pages/Contact/Contact";
+import Education from "@/Pages/Education/Education";
+import EducationDetail from "@/Pages/Education/EducationDetail";
 import Home from "@/Pages/Home/Home";
 import DetailProject from "@/Pages/Projects/DetailProject/DetailProject";
 import Projects from "@/Pages/Projects/Projects";
@@ -56,6 +58,18 @@ export const router = createBrowserRouter([
       {
         path: "/blogs/:slug",
         element: <MainBlog />,
+      },
+      {
+        path: "/courses",
+        element: <Education type="course" />,
+      },
+      {
+        path: "/certifications",
+        element: <Education type="certification" />,
+      },
+      {
+        path: "/courses-certifications/:slug",
+        element: <EducationDetail />,
       },
     ],
   },

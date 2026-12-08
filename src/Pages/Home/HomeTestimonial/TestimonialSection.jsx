@@ -115,7 +115,7 @@ const TestimonialSection = ({ testimonial = [] }) => {
   };
 
   const renderStars = (rating) => {
-    const value = Math.min(5, Math.max(0, Number(rating) || 5));
+    const value = Math.min(5, Math.max(0, Number(rating) || 0));
 
     return Array.from({ length: 5 }, (_, index) => (
       <Star
@@ -171,8 +171,8 @@ const TestimonialSection = ({ testimonial = [] }) => {
   };
 
   return (
-    <section className={isHomePage ? " dark:bg-background py-14 sm:py-16" : "py-16 sm:py-20"}>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-12">
+    <section className={isHomePage ? " dark:bg-background py-14 sm:py-16" : "py-6"}>
+      <div className={isHomePage ? "container mx-auto px-4 sm:px-6 lg:px-12" : "px-4 md:px-0"}>
 
         {/* Section heading */}
         <div className="hidden mb-9 text-center sm:mb-12">
@@ -385,11 +385,25 @@ const TestimonialSection = ({ testimonial = [] }) => {
                 <div className="relative mt-9 border-t border-gray-100 pt-7 dark:border-gray-800">
                   <Quote className="mb-4 h-8 w-8 text-primary/40" />
 
-                  <blockquote className="text-base leading-8 text-gray-700 dark:text-gray-300 sm:text-lg">
+                  <blockquote className="whitespace-pre-wrap break-words text-base leading-8 text-gray-700 dark:text-gray-300 sm:text-lg">
                     {selectedTestimonial.description ||
                       selectedTestimonial.short_description}
                   </blockquote>
                 </div>
+
+                {Array.isArray(selectedTestimonial.images) && selectedTestimonial.images.length > 0 && (
+                  <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {selectedTestimonial.images.map((url, index) => (
+                      <img
+                        key={index}
+                        src={url}
+                        alt={`Testimonial photo ${index + 1}`}
+                        loading="lazy"
+                        className="max-h-80 w-full rounded-md bg-muted object-contain"
+                      />
+                    ))}
+                  </div>
+                )}
 
                 {/* Project details */}
                 {selectedTestimonial.additional_info && (

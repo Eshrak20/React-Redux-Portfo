@@ -12,6 +12,7 @@ import HomeBanner from "./HomeBanner/HomeBanner";
 import HomeClients from "./HomeClients/HomeClients";
 import HomeProjects from "./HomeProjects/HomeProjects";
 import HomeService from "./HomeService/HomeService";
+import HomeEducation from "./HomeEducation/HomeEducation";
 import TestimonialSection from "./HomeTestimonial/TestimonialSection";
 import Tech from "./Tech/Tech";
 
@@ -52,6 +53,7 @@ const Home = () => {
         <HomeProjects projects={projectsData.data} />
       )}
       <Tech />
+      <HomeEducation />
       {blogLoading || !blogsData?.data ? (
         <HomeBlogsSkeleton />
       ) : (

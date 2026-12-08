@@ -20,7 +20,8 @@ const TestimonialCard = ({
     });
   };
 
-  const rating = Math.min(5, Math.max(0, Number(item.star) || 5));
+  const rating = Math.min(5, Math.max(0, Number(item.star) || 0));
+  const photos = Array.isArray(item.images) ? item.images : [];
 
   return (
     <article
@@ -84,16 +85,33 @@ const TestimonialCard = ({
         <Quote className="mb-3 h-7 w-7 text-primary/50" />
 
         <p className="line-clamp-5 text-sm leading-7 text-gray-600 dark:text-gray-300">
-          {item.short_description}
+          {item.short_description || item.description}
         </p>
 
-        {isHomePage && item.long_description && (
+        {isHomePage && (item.description || item.long_description || photos.length > 0) && (
           <span className="mt-3 inline-flex items-center text-sm font-medium text-primary">
             Read more
             <ChevronRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
           </span>
         )}
       </div>
+
+      {photos.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {photos.slice(0, 3).map((url, index) => (
+            <img
+              key={index}
+              src={url}
+              alt={`Testimonial photo ${index + 1}`}
+              loading="lazy"
+              className="size-14 rounded-md object-cover"
+            />
+          ))}
+          {photos.length > 3 && (
+            <span className="self-center text-xs text-muted-foreground">+{photos.length - 3} more</span>
+          )}
+        </div>
+      )}
 
       {/* Rating */}
       <div className="mt-6 flex items-center justify-between border-t border-gray-100 pt-4 dark:border-gray-700">
