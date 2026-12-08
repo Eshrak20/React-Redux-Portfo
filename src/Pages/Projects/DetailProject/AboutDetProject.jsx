@@ -21,7 +21,7 @@ import ProjectAuthorPanel from "./ProjectAuthorPanel";
 import ProjectHeroMedia from "./ProjectHeroMedia";
 
 const ProjectAboutCard = ({ project, about, socialLinks }) => (
-  <div className="rounded-sm border border-border bg-card p-5 sm:p-6">
+  <div className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
     <ProjectAuthorPanel
       staff={project.staff}
       about={about}
@@ -50,8 +50,8 @@ const AboutDetProject = ({ project, about, socialLinks = [] }) => {
     .filter(({ technologies }) => technologies.length > 0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-8 pt-5 sm:px-6 sm:pt-10 lg:px-8 lg:pt-18">
-      <header className="overflow-hidden rounded-sm border border-border bg-card">
+    <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-5 sm:px-6 sm:pt-10 lg:px-8 lg:pt-28">
+      <header className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
         <ProjectHeroMedia project={project} />
         <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12 lg:p-10">
           <div className="min-w-0">
@@ -149,7 +149,7 @@ const AboutDetProject = ({ project, about, socialLinks = [] }) => {
           </div>
         </aside>
 
-        <article className="min-w-0 lg:col-start-2 lg:row-start-1">
+        <article className="min-w-0 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-8 lg:col-start-2 lg:row-start-1">
           {overview && (
             <section aria-labelledby="project-overview-title">
               <h2

@@ -171,8 +171,8 @@ const TestimonialSection = ({ testimonial = [] }) => {
   };
 
   return (
-    <section className={isHomePage ? " dark:bg-background py-14 sm:py-16" : "py-6"}>
-      <div className={isHomePage ? "container mx-auto px-4 sm:px-6 lg:px-12" : "px-4 md:px-0"}>
+    <section className={isHomePage ? "bg-background py-14 sm:py-16" : "py-6"}>
+      <div className={isHomePage ? "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8" : "w-full"}>
 
         {/* Section heading */}
         <div className="hidden mb-9 text-center sm:mb-12">

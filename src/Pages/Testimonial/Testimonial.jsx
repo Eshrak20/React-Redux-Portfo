@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
 import CommonBanner from "@/components/commonBanner/commonBanner";
 import Pagination from "@/components/Pagination/Pagination";
 import { Button } from "@/components/ui/button";
 import { useGetTestimonialQuery } from "@/redux/api/testimonialApi";
+import { useEffect, useState } from "react";
 import TestimonialSection from "../Home/HomeTestimonial/TestimonialSection";
-import TestimonialForm from "./TestimonialForm";
+import TestimonialForm from "./TestimonialForm/TestimonialForm";
 
 const sortOptions = {
   newest: "Newest",
@@ -33,11 +33,11 @@ export default function Testimonial() {
   return (
     <div>
       <CommonBanner subtitle="Client feedback" title="Testimonials" />
-      <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 lg:px-12">
+      <div className="mx-auto w-full max-w-7xl space-y-12 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <section aria-labelledby="published-testimonials-title">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
+          <div className="flex flex-col gap-5 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
             <h2 id="published-testimonials-title" className="text-2xl font-semibold">Published testimonials</h2>
-            <div className="flex flex-wrap gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="grid gap-1.5 text-sm font-medium">
                 Sort by
                 <select

@@ -1,7 +1,7 @@
-import { useEffect } from "react";
-import { useGetDetailProjectsQuery } from "@/redux/api/projectApi";
 import { useGetAboutQuery } from "@/redux/api/aboutApi";
 import { useGetSocialLinksQuery } from "@/redux/api/homeApi";
+import { useGetDetailProjectsQuery } from "@/redux/api/projectApi";
+import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 
 import CommonBannerSkeleton from "@/components/skeletons/commonBannerSkeleton";
@@ -41,7 +41,7 @@ const DetailProject = () => {
   }
 
   return (
-    <div className="pb-10">
+    <div className="pb-12 sm:pb-16">
       <AboutDetProject
         project={project}
         about={aboutResponse?.data?.[0]}

@@ -41,7 +41,7 @@ const TeamLeaders = ({ profiles = [] }) => {
   return (
     <section className="py-16 bg-background">
       {/* GLOBAL STRUCTURE WRAPPER ALIGNMENT */}
-      <div className="container md:container lg:container mx-auto md:mx-auto lg:mx-auto px-6 md:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         
         <div className="mb-12 md:mb-16 text-center">
           <Title name="MY Leadership" />

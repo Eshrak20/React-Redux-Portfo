@@ -35,7 +35,7 @@ const Missions = ({ about, aboutLoading }) => {
       className="bg-background py-12 sm:py-16 lg:pb-14"
       aria-busy={aboutLoading}
     >
-      <div className="container mx-auto px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Heading */}
         <div className="hidden mb-8 text-center sm:mb-12">
@@ -47,7 +47,7 @@ const Missions = ({ about, aboutLoading }) => {
         </div>
 
         {/* Mission & Vision */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+        <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6">
 
           {/* Mission */}
           <motion.article
@@ -55,7 +55,7 @@ const Missions = ({ about, aboutLoading }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="border border-border bg-card p-5 sm:p-7 lg:p-8"
+            className="flex h-full flex-col border border-border bg-card p-5 sm:p-7 lg:p-8"
           >
             <div className="mb-5 flex items-center gap-3">
               <span className="text-2xl text-primary">01.</span>
@@ -87,7 +87,7 @@ const Missions = ({ about, aboutLoading }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.12 }}
-            className="border border-border bg-card p-5 sm:p-7 lg:p-8"
+            className="flex h-full flex-col border border-border bg-card p-5 sm:p-7 lg:p-8"
           >
             <div className="mb-5 flex items-center gap-3">
               <span className="text-2xl text-secondary">02.</span>

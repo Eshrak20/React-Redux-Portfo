@@ -8,13 +8,14 @@ import { useGetServiceQuery } from "@/redux/api/homeApi";
 import { useGetAllProjectsQuery } from "@/redux/api/projectApi";
 import { useGetTestimonialQuery } from "@/redux/api/testimonialApi";
 import { useEffect } from "react";
+import GalleryVideos from "../About/Gallery/GalleryVideos";
 import BlogsCard from "../Blogs/BlogsCard/BlogsCard";
+import TestimonialForm from "../Testimonial/TestimonialForm/TestimonialForm";
 import HomeBanner from "./HomeBanner/HomeBanner";
 import HomeClients from "./HomeClients/HomeClients";
-import HomeProjects from "./HomeProjects/HomeProjects";
-import GalleryVideos from "../About/Gallery/GalleryVideos";
-import HomeService from "./HomeService/HomeService";
 import HomeEducation from "./HomeEducation/HomeEducation";
+import HomeProjects from "./HomeProjects/HomeProjects";
+import HomeService from "./HomeService/HomeService";
 import TestimonialSection from "./HomeTestimonial/TestimonialSection";
 import Tech from "./Tech/Tech";
 
@@ -78,6 +79,11 @@ const Home = () => {
       ) : (
         <>
           <TestimonialSection testimonial={testimonialData.data} />
+          <section className="bg-background pb-14 sm:pb-16">
+            <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+              <TestimonialForm compact />
+            </div>
+          </section>
         </>
       )}
     </div>

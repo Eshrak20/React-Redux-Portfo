@@ -147,7 +147,7 @@ const HomeAbout = ({ title, subtitle, description, image, metrics }) => {
       {/* --- STRUCTURE WRAPPER ---
         Replaced custom max-w system with standard responsive containers 
       */}
-      <div className="container md:container lg:container mx-auto md:mx-auto lg:mx-auto px-6 md:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionTitle title={title} subtitle={subtitle} />
 
         {/* Switches to multi-column only at lg: (PC setup) to keep your desktop structure unmodified */}
