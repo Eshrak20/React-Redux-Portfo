@@ -5,6 +5,8 @@ import { useGetSettingsDataQuery, useGetSocialLinksQuery } from "./redux/api/hom
 import VisitorChat from "./components/VisitorChat/VisitorChat";
 import Footer from "./shared/Footer/Footer";
 import Navbar from "./shared/Navbar/Navbar";
+import SEO from "./components/SEO/SEO";
+import GoogleAnalytics from "./components/Analytics/GoogleAnalytics";
 
 const App = () => {
   const {
@@ -19,6 +21,9 @@ const App = () => {
 
   return (
     <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-background">
+
+      <SEO />
+      <GoogleAnalytics settings={settings} />
 
       {/* Global Navbar */}
       <Navbar
