@@ -4,10 +4,6 @@ import { useLocation } from "react-router";
 const CONSENT_KEY = "analytics-consent-v1";
 const ENV_MEASUREMENT_ID = import.meta.env.VITE_GA4_MEASUREMENT_ID || "";
 
-function isAnalyticsEnabled(value) {
-  return value === true || value === 1 || value === "1";
-}
-
 function getConfiguredMeasurementId(settings) {
   const adminId = settings?.google_analytics_id;
   return (typeof adminId === "string" ? adminId : "").trim() || ENV_MEASUREMENT_ID.trim();
@@ -82,17 +78,15 @@ export default function GoogleAnalytics({ settings }) {
 
   const measurementId = getConfiguredMeasurementId(settings);
   const enabled =
-    isAnalyticsEnabled(settings?.google_analytics_enabled) &&
     consent === "accepted" &&
     /^G-[A-Z0-9]+$/.test(measurementId);
 
   useEffect(() => {
-    if (!isAnalyticsEnabled(settings?.google_analytics_enabled)) return;
     const configuredId = getConfiguredMeasurementId(settings);
     if (configuredId && !/^G-[A-Z0-9]+$/.test(configuredId)) {
       console.error("Google Analytics is disabled because its Measurement ID is invalid.");
     }
-  }, [settings?.google_analytics_enabled, settings?.google_analytics_id]);
+  }, [settings?.google_analytics_id]);
 
   useEffect(() => {
     if (!enabled) {
@@ -133,7 +127,7 @@ export default function GoogleAnalytics({ settings }) {
       <button
         type="button"
         onClick={() => setShowPreferences((visible) => !visible)}
-        className="fixed bottom-3 left-3 z-[100] rounded-full border border-border bg-background px-3 py-2 text-xs text-foreground shadow-md"
+        className="fixed right-4 top-24 z-[100] rounded-full border border-border bg-background px-3 py-2 text-xs text-foreground shadow-md sm:right-6"
         aria-expanded={showPreferences}
         aria-controls="analytics-consent-panel"
       >
@@ -143,7 +137,7 @@ export default function GoogleAnalytics({ settings }) {
         <section
           id="analytics-consent-panel"
           aria-label="Analytics privacy settings"
-          className="fixed bottom-14 left-3 z-[100] w-[min(22rem,calc(100vw-1.5rem))] rounded-lg border border-border bg-background p-4 text-foreground shadow-xl"
+          className="fixed right-4 top-36 z-[100] w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-border bg-background p-4 text-foreground shadow-xl sm:right-6"
         >
           <h2 className="text-sm font-semibold">Analytics preferences</h2>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">

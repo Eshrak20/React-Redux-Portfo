@@ -36,7 +36,7 @@ const App = () => {
         <Outlet />
       </main>
 
-      <VisitorChat />
+      <VisitorChat secondaryPhone={settings.secondary_phone} />
 
       {/* Global Footer */}
       <Footer

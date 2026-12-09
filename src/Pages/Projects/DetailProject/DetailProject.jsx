@@ -4,7 +4,7 @@ import { useGetDetailProjectsQuery } from "@/redux/api/projectApi";
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 
-import CommonBannerSkeleton from "@/components/skeletons/commonBannerSkeleton";
+import ProjectDetailSkeleton from "@/components/skeletons/ProjectDetailSkeleton";
 import BlogMobileShare from "@/Pages/Blogs/DetBlogs/BlogMobileShare";
 import AboutDetProject from "./AboutDetProject";
 import ImagesDetProject from "./ImagesDetProject";
@@ -22,7 +22,7 @@ const DetailProject = () => {
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [slug]);
 
-  if (isLoading) return <CommonBannerSkeleton />;
+  if (isLoading) return <ProjectDetailSkeleton />;
   if (isError) {
     return (
       <p role="alert" className="px-4 py-20 text-center text-muted-foreground">

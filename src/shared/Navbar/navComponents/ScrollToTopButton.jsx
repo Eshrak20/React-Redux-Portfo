@@ -18,7 +18,7 @@ const ScrollToTopButton = ({ isVisible }) => {
           className="
                       fixed
                       bottom-[calc(4.25rem+env(safe-area-inset-bottom))]
-                      left-62
+                      right-4
                       z-[90]
                       flex h-9 w-9 items-center justify-center
                       rounded-full

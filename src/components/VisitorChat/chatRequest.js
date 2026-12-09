@@ -24,7 +24,11 @@ export async function chatRequest({ session, text, cursor, signal }) {
     error.status = result.meta?.response?.status ?? result.error?.status;
     error.feedback = result.error?.data?.errors?.text?.[0] || result.error?.data?.message;
     const retry = result.meta?.response?.headers.get("Retry-After");
-    if (retry) error.wait = /^\d+$/.test(retry) ? Number(retry) * 1000 : Date.parse(retry) - Date.now();
+    if (retry) {
+      const seconds = Number(retry);
+      const timestamp = Date.parse(retry);
+      error.wait = Number.isFinite(seconds) ? seconds * 1000 : Number.isFinite(timestamp) ? timestamp - Date.now() : undefined;
+    }
     throw error;
   }
   return result.data;

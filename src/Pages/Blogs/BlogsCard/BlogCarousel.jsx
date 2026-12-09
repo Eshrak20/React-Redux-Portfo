@@ -68,23 +68,11 @@ const BlogCarousel = ({ blogs = [], language = "bn" }) => {
                         [&::-webkit-scrollbar]:hidden
                     "
                 >
-                    {blogs.map((blog, index) => (
+                    {blogs.map((blog) => (
                         <motion.div
                             key={blog.id || blog.slug}
                             data-blog-card
-                            initial={{
-                                opacity: 0,
-                                y: shouldReduceMotion ? 0 : 15,
-                            }}
-                            whileInView={{
-                                opacity: 1,
-                                y: 0,
-                            }}
-                            viewport={{ once: true }}
-                            transition={{
-                                duration: shouldReduceMotion ? 0 : 0.4,
-                                delay: shouldReduceMotion ? 0 : index * 0.04,
-                            }}
+                            initial={false}
                             className="
                                 w-[86%] shrink-0 snap-center
                                 min-[480px]:w-[80%]
@@ -168,45 +156,19 @@ const BlogCarousel = ({ blogs = [], language = "bn" }) => {
             </div>
 
             {/* Tablet and Desktop Grid */}
-            <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.1 }}
-                variants={{
-                    hidden: {},
-                    visible: {
-                        transition: {
-                            staggerChildren: shouldReduceMotion ? 0 : 0.08,
-                        },
-                    },
-                }}
-                className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3 lg:gap-6"
-            >
+            <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3 lg:gap-6">
                 {blogs.map((blog) => (
-                    <motion.div
+                    <div
                         key={blog.id || blog.slug}
-                        variants={{
-                            hidden: {
-                                opacity: 0,
-                                y: shouldReduceMotion ? 0 : 20,
-                            },
-                            visible: {
-                                opacity: 1,
-                                y: 0,
-                                transition: {
-                                    duration: shouldReduceMotion ? 0 : 0.4,
-                                },
-                            },
-                        }}
                         className="h-full"
                     >
                         <BlogCardUI
                             blog={blog}
                             language={language}
                         />
-                    </motion.div>
+                    </div>
                 ))}
-            </motion.div>
+            </div>
         </>
     );
 };

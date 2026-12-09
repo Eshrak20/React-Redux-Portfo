@@ -1,4 +1,5 @@
 const key = "portfolio.visitor-chat.v1";
+const pollDelay = 2500;
 
 export function createChat(request, storage) {
   let session;
@@ -7,7 +8,7 @@ export function createChat(request, storage) {
     if (value?.conversation_id && value.token) session = value;
   } catch { /* Storage may be disabled. */ }
 
-  let state = { messages: [], sending: false, pendingText: "", expired: false, feedback: "", pollError: "", blockedUntil: 0 };
+  let state = { messages: [], sending: false, expired: false, feedback: "", pollError: "", blockedUntil: 0 };
   const listeners = new Set();
   function update(changes) {
     state = { ...state, ...changes };
@@ -15,14 +16,20 @@ export function createChat(request, storage) {
   }
   let active = false, cursor = 0, failures = 0, nextPoll = 0;
   let timer, poll, post, pending;
-  function wait(ms, signal) {
-    return new Promise((resolve, reject) => {
-      const timeout = setTimeout(resolve, ms);
-      signal.addEventListener("abort", () => {
-        clearTimeout(timeout);
-        reject(new DOMException("The message was cancelled.", "AbortError"));
-      }, { once: true });
-    });
+  function clearStoredSession() {
+    try { storage().removeItem(key); } catch { /* Optional storage. */ }
+  }
+  function startFreshConversation() {
+    poll?.abort();
+    session = null;
+    cursor = failures = nextPoll = 0;
+    clearStoredSession();
+    update({ messages: [], sending: false, expired: false, feedback: "", pollError: "", blockedUntil: 0 });
+  }
+  function normalizeMessage(item) {
+    const id = Number(item?.id ?? item?.message_id);
+    if (!Number.isFinite(id)) return null;
+    return { ...item, id, text: String(item?.text ?? item?.message ?? "") };
   }
   function schedule(delay = 0) {
     clearTimeout(timer);
@@ -31,8 +38,11 @@ export function createChat(request, storage) {
     }
   }
   function failed(error, sending) {
-    if (session && error.status === 404) {
-      update({ expired: true, feedback: "This conversation is no longer available.", pollError: "" });
+    if (session && (error.status === 401 || error.status === 404)) {
+      session = null;
+      cursor = failures = nextPoll = 0;
+      clearStoredSession();
+      update({ expired: true, feedback: "This conversation has expired. Send a message to start a new one.", pollError: "" });
     } else if (error.status === 429) {
       update({ blockedUntil: Date.now() + Math.max(1000, error.wait || 4000),
         [sending ? "feedback" : "pollError"]: "Too many requests. Please wait before trying again." });
@@ -50,23 +60,31 @@ export function createChat(request, storage) {
     clearTimeout(timer);
     const controller = new AbortController();
     poll = controller;
-    let delay = 4000;
+    let delay = pollDelay;
     try {
       const page = await request({ session, cursor, signal: controller.signal });
       if (controller.signal.aborted || state.expired) return;
-      if (page.data.length) {
-        const items = new Map(state.messages.map(item => [item.id, item]));
-        page.data.forEach(item => items.set(item.id, item));
-        update({ messages: [...items.values()].sort((a, b) => a.id - b.id) });
+      const rows = Array.isArray(page.data) ? page.data : Array.isArray(page.messages) ? page.messages : [];
+      const incoming = rows.map(normalizeMessage).filter(Boolean);
+      const previousCursor = cursor;
+      if (incoming.length) {
+        const items = new Map(state.messages.map(item => [Number(item.id), item]));
+        incoming.forEach(item => items.set(Number(item.id), item));
+        update({ messages: [...items.values()].sort((a, b) => Number(a.id) - Number(b.id)) });
       }
-      if (page.data.length === 100 && page.next_cursor > cursor) delay = 0;
-      cursor = page.next_cursor;
+      const nextCursor = Number(page.next_cursor ?? page.meta?.next_cursor ?? page.pagination?.next_cursor);
+      if (Number.isFinite(nextCursor)) cursor = nextCursor;
+      if (incoming.length === 100 && nextCursor > previousCursor) delay = 0;
       failures = 0;
+      nextPoll = 0;
       if (state.pollError) update({ pollError: "" });
     } catch (error) {
       if (!controller.signal.aborted && !state.expired) {
         failed(error, false);
-        nextPoll = Date.now() + Math.min(60000, 4000 * 2 ** Math.min(++failures, 4));
+        const retryDelay = error.status === 429 && Number.isFinite(error.wait)
+          ? Math.max(1000, error.wait)
+          : Math.min(60000, pollDelay * 2 ** Math.min(++failures, 4));
+        nextPoll = Date.now() + retryDelay;
       }
     } finally {
       poll = null;
@@ -85,25 +103,20 @@ export function createChat(request, storage) {
     dispose() { this.activate(false); post?.abort(); },
     reset() {
       if (!state.expired || post) return;
-      poll?.abort();
-      session = null;
-      try { storage().removeItem(key); } catch { /* Optional storage. */ }
-      cursor = failures = nextPoll = 0;
-      update({ messages: [], sending: false, pendingText: "", expired: false, feedback: "", pollError: "", blockedUntil: 0 });
+      startFreshConversation();
     },
     async send(draft) {
       const text = draft.trim();
-      if (!text || text.length > 2000 || post || state.expired) return false;
+      if (!text || text.length > 2000 || post) return false;
+      if (state.expired) startFreshConversation();
       if (Date.now() < state.blockedUntil) {
         update({ feedback: "Please wait before sending again." });
         return false;
       }
       const controller = new AbortController();
       post = controller;
-      update({ sending: true, pendingText: text, feedback: "" });
+      update({ sending: true, feedback: "" });
       try {
-        // Give the conversation a natural rhythm and let the UI show the assistant typing.
-        await wait(2200 + Math.floor(Math.random() * 801), controller.signal);
         const receipt = await request({ session, text, signal: controller.signal });
         if (controller.signal.aborted) return false;
         if (!session) {
@@ -118,7 +131,7 @@ export function createChat(request, storage) {
         return false;
       } finally {
         post = null;
-        update({ sending: false, pendingText: "" });
+        update({ sending: false });
       }
     }
   };

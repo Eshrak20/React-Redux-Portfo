@@ -1,4 +1,3 @@
-import CumButton from "@/components/CumButton/CumButton";
 import Title from "@/components/Title/Title";
 import { useState } from "react";
 
@@ -14,21 +13,19 @@ const HomeClients = ({ testimonial }) => {
   };
 
   return (
-    <section className="py-16 bg-background">
+    <section className=" bg-background">
       {/* GLOBAL STRUCTURE WRAPPER ALIGNMENT */}
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12">
-          <Title name="MY Clients" />
+        <div className="-mb-12">
+          <Title name="MY Testimonails" />
         </div>
 
-        {/* 8-Column Responsive Brand Grid System */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6 md:gap-8">
+        {/* <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-6 md:gap-8">
           {testimonial?.slice(0, visibleCount).map((item) => (
             <div
               key={item.id}
               className="flex flex-col items-center text-center group"
             >
-              {/* Company Logo Display Engine */}
               <div className="flex items-center justify-center min-h-30 group-hover:opacity-90 transition-opacity duration-300 w-full">
                 {item.company_image ? (
                   <img
@@ -46,16 +43,15 @@ const HomeClients = ({ testimonial }) => {
                 )}
               </div>
 
-              {/* Brand Label Accent */}
               <p className="mt-4 text-xs sm:text-sm font-semibold text-primary truncate w-full px-1">
                 {item.company_name || "Independent"}
               </p>
             </div>
           ))}
-        </div>
+        </div> */}
 
         {/* Interactive Action Control Anchor */}
-        <div className="mt-12 flex justify-center gap-4">
+        {/* <div className="mt-12 flex justify-center gap-4">
           {visibleCount < testimonial?.length && (
             <CumButton onClick={showMore} title="Show More" />
           )}
@@ -63,7 +59,7 @@ const HomeClients = ({ testimonial }) => {
           {visibleCount > 8 && (
             <CumButton onClick={showLess} title="Show Less" />
           )}
-        </div>
+        </div> */}
       </div>
     </section>
   );

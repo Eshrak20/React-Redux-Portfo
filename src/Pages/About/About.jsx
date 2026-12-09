@@ -1,6 +1,7 @@
 import aboutBg from "@/assets/BannerImages/mainB.jpg";
 import CommonBanner from "@/components/commonBanner/commonBanner";
 import MiniAboutSkeleton from "@/components/skeletons/MiniAboutSkeleton";
+import AboutGallerySkeleton from "@/components/skeletons/AboutGallerySkeleton";
 import { useGetAboutQuery } from "@/redux/api/aboutApi";
 import { useGetGalleryImageQuery, useGetGalleryVideoQuery } from "@/redux/api/galleryApi";
 import { useGetHomeMetricsQuery } from "@/redux/api/homeApi";
@@ -24,8 +25,8 @@ const About = () => {
   const { data: about, isLoading: aboutLoading } = useGetAboutQuery();
   const { data: homeSectionData, isLoading: homeSectionLoading } =
     useGetHomeMetricsQuery();
-  const { data: galleryImageData } = useGetGalleryImageQuery();
-  const { data: galleryVideoData } = useGetGalleryVideoQuery();
+  const { data: galleryImageData, isLoading: galleryImageLoading } = useGetGalleryImageQuery();
+  const { data: galleryVideoData, isLoading: galleryVideoLoading } = useGetGalleryVideoQuery();
   const {
     data: educationData,
     isLoading: educationLoading,
@@ -64,8 +65,8 @@ const About = () => {
     isError={educationError}
   />
 </div>
-        <Gallery galleryImageData={galleryImageData?.data} />
-        <GalleryVideos galleryVideoData={galleryVideoData?.data} pageSize={6} />
+        {galleryImageLoading ? <AboutGallerySkeleton /> : <Gallery galleryImageData={galleryImageData?.data} />}
+        {galleryVideoLoading ? <AboutGallerySkeleton video /> : <GalleryVideos galleryVideoData={galleryVideoData?.data} pageSize={6} />}
         <Missions about={about?.data[0]} aboutLoading={aboutLoading} />
       </div>
     </>

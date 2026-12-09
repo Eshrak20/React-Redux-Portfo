@@ -1,9 +1,10 @@
 import ProjectCard from "@/components/ProjectsCard/ProjectCard";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useGetAllProjectsQuery } from "@/redux/api/projectApi";
 import { useMemo } from "react";
 
 const RecommendedProjects = ({ currentProject }) => {
-  const { data, isError } = useGetAllProjectsQuery({
+  const { data, isLoading, isError } = useGetAllProjectsQuery({
     page: 1,
     per_page: 12,
     sort: "latest",
@@ -38,6 +39,10 @@ const RecommendedProjects = ({ currentProject }) => {
         Recommended projects are temporarily unavailable.
       </p>
     );
+  }
+
+  if (isLoading) {
+    return <section aria-label="Loading recommended projects" aria-busy="true" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8"><span className="sr-only">Loading recommended projects...</span><div className="mb-6 space-y-3"><Skeleton className="h-3 w-28" /><Skeleton className="h-8 w-64" /></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 3 }, (_, index) => <div key={index} className="overflow-hidden border border-border bg-card"><Skeleton className="aspect-[18/10] w-full rounded-none" /><div className="space-y-4 p-5"><Skeleton className="h-6 w-4/5" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-2/3" /></div></div>)}</div></section>;
   }
 
   if (!recommendations.length) return null;
