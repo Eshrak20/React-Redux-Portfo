@@ -1,53 +1,13 @@
-import React from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 
-const HomeTestimonialSkeleton = ({ count = 4 }) => {
-  return (
-    <section className="py-20 bg-secondary/5 overflow-hidden">
-      {/* Title Skeleton */}
-      <div className="flex justify-center mb-12">
-        <div className="h-8 w-56 bg-muted rounded-md animate-pulse" />
+const HomeTestimonialSkeleton = ({ count = 4 }) => (
+  <section aria-label="Loading testimonials" aria-busy="true" className="overflow-hidden bg-secondary/5 py-16 sm:py-20">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><span className="sr-only">Loading testimonials...</span><Skeleton className="mx-auto mb-10 h-10 w-64 max-w-full" />
+      <div className="flex gap-4 overflow-hidden sm:grid sm:grid-cols-2 lg:grid-cols-4">
+        {Array.from({ length: count }, (_, index) => <article key={index} className="min-w-[86%] rounded-3xl border border-border bg-card p-6 sm:min-w-0 sm:p-8"><div className="flex items-center gap-4"><Skeleton className="h-14 w-14 shrink-0 rounded-full" /><div className="space-y-2"><Skeleton className="h-4 w-28" /><Skeleton className="h-3 w-20" /></div></div><Skeleton className="mx-auto my-6 h-12 w-12 rounded-full" /><div className="space-y-3"><Skeleton className="h-3 w-full" /><Skeleton className="h-3 w-5/6" /><Skeleton className="h-3 w-4/6" /></div><div className="mt-6 flex gap-2 border-t border-border pt-4">{Array.from({ length: 5 }, (_, star) => <Skeleton key={star} className="h-4 w-4" />)}</div></article>)}
       </div>
-
-      {/* Cards Skeleton */}
-      <div className="max-w-425 mx-auto grid grid-cols-1 gap-8 px-6 md:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: count }).map((_, index) => (
-          <div
-            key={index}
-            className="flex flex-col rounded-3xl border border-gray-100 bg-white p-8 shadow-sm animate-pulse"
-          >
-            {/* Header (Avatar + Name) */}
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-14 h-14 rounded-full bg-muted" />
-
-              <div className="space-y-2">
-                <div className="h-4 w-28 bg-muted rounded" />
-                <div className="h-3 w-20 bg-muted rounded" />
-              </div>
-            </div>
-
-            {/* Quote Icon */}
-            <div className="flex justify-center mb-4">
-              <div className="w-12 h-12 rounded-full bg-muted/60" />
-            </div>
-
-            {/* Testimonial Text */}
-            <div className="flex-1 mb-6 space-y-3">
-              <div className="h-3 w-full bg-muted rounded" />
-              <div className="h-3 w-5/6 bg-muted rounded mx-auto" />
-              <div className="h-3 w-4/6 bg-muted rounded mx-auto" />
-            </div>
-
-            {/* Stars */}
-            <div className="flex justify-center gap-2 pt-4 border-t border-gray-100">
-              {[...Array(5)].map((_, i) => (
-                <div key={i} className="w-4 h-4 rounded-sm bg-muted" />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default HomeTestimonialSkeleton;

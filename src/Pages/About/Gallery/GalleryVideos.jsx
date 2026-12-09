@@ -130,13 +130,13 @@ const GalleryVideos = ({ galleryVideoData = [], pageSize = 3 }) => {
 
         {pageCount > 1 && (
           <div className="mt-8 flex items-center justify-center gap-3">
-            <button type="button" onClick={() => move(-1)} aria-label="Previous gallery video" className="rounded-full border border-border bg-background p-3 text-foreground transition hover:border-primary hover:text-primary">
+            <button type="button" onClick={() => move(-1)} aria-label="Previous gallery video" className="site-button site-button-outline site-button-icon">
               <ChevronLeft size={20} />
             </button>
             <span className="min-w-16 text-center text-sm font-semibold text-muted-foreground">
               {String(page + 1).padStart(2, "0")} / {String(pageCount).padStart(2, "0")}
             </span>
-            <button type="button" onClick={() => move(1)} aria-label="Next gallery video" className="rounded-full border border-border bg-background p-3 text-foreground transition hover:border-primary hover:text-primary">
+            <button type="button" onClick={() => move(1)} aria-label="Next gallery video" className="site-button site-button-outline site-button-icon">
               <ChevronRight size={20} />
             </button>
           </div>

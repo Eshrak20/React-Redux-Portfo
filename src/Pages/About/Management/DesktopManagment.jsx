@@ -2,24 +2,9 @@
 import CumButton from "@/components/CumButton/CumButton";
 import Title from "@/components/Title/Title";
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
-import {
-    FaExternalLinkAlt,
-    FaGraduationCap,
-    FaLaptopCode,
-    FaSchool,
-    FaUniversity,
-} from "react-icons/fa";
-import { SiCodeforces, SiLaravel } from "react-icons/si";
-
-const icons = {
-  FaUniversity,
-  FaSchool,
-  FaGraduationCap,
-  FaLaptopCode,
-  SiLaravel,
-  SiCodeforces,
-};
+import { FaExternalLinkAlt } from "react-icons/fa";
+import { Skeleton } from "@/components/ui/skeleton";
+import { educationIcons, getEducationPeriod } from "./educationIcons";
 
 const containerVariants = {
   hidden: {},
@@ -45,48 +30,15 @@ const cardVariants = {
   },
 };
 
-const DesktopManagment = () => {
-  const [managementData, setManagementData] = useState([]);
-  const [loading, setLoading] = useState(true);
+const DesktopManagment = ({ items = [], isLoading = false, isError = false }) => {
   const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    let isMounted = true;
-
-    fetch("/Json/Management.json")
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("Failed to load education data");
-        }
-
-        return res.json();
-      })
-      .then((data) => {
-        if (isMounted) {
-          setManagementData(Array.isArray(data) ? data : []);
-          setLoading(false);
-        }
-      })
-      .catch((err) => {
-        console.error("Education data error:", err);
-
-        if (isMounted) {
-          setLoading(false);
-        }
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-if (loading) {
+if (isLoading) {
   return (
-    <section className="hidden lg:block my-24 px-4 text-center">
-      <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-primary/20 border-t-primary" />
-      <p className="mt-4 text-sm text-muted-foreground">
-        Loading education...
-      </p>
+    <section aria-label="Loading education history" aria-busy="true" className="hidden lg:block mx-auto my-20 max-w-7xl px-8 xl:px-10">
+      <span className="sr-only">Loading education history...</span>
+      <Skeleton className="mx-auto h-10 w-80 max-w-full" />
+      <div className="mt-12 grid grid-cols-2 gap-6">{Array.from({ length: 4 }, (_, index) => <div key={index} className="space-y-4 rounded-2xl border border-border bg-card p-6"><Skeleton className="h-6 w-3/4" /><Skeleton className="h-4 w-1/3" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-5/6" /></div>)}</div>
     </section>
   );
 }
@@ -113,8 +65,8 @@ if (loading) {
           }}
           className="grid w-full grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6"
         >
-          {managementData.map((item, index) => {
-            const Icon = icons[item.icon] || FaUniversity;
+          {items.map((item, index) => {
+            const Icon = educationIcons[item.icon];
 
             return (
               <motion.article
@@ -137,14 +89,12 @@ if (loading) {
 
                 <div className="relative flex items-start justify-between gap-4">
                   {/* Icon */}
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-primary/15 bg-primary/10 text-2xl text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white sm:h-14 sm:w-14 sm:text-3xl">
-                    <Icon />
-                  </div>
+                  {Icon && <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-primary/15 bg-primary/10 text-2xl text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white sm:h-14 sm:w-14 sm:text-3xl"><Icon aria-hidden="true" /></div>}
 
                   {/* External Link */}
-                  {item.link && (
+                  {item.credential_url && (
                     <a
-                      href={item.link}
+                      href={item.credential_url}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Visit ${item.title}`}
@@ -174,6 +124,12 @@ if (loading) {
                     {item.subtitle}
                   </p>
 
+                  <p className="mt-3 text-xs font-semibold tracking-wide text-primary">
+                    {getEducationPeriod(item)}
+                  </p>
+
+                  {item.logo && <img src={item.logo} alt={`${item.title} logo`} className="mt-4 h-10 max-w-32 object-contain object-left" loading="lazy" />}
+
                   {/* Status */}
                   {item.status && (
                     <div className="mt-6 flex items-center gap-2">
@@ -199,7 +155,9 @@ if (loading) {
         </motion.div>
       </div>
 
-      {!managementData.length && (
+      {isError ? (
+        <p role="alert" className="py-12 text-center text-sm text-muted-foreground">Education history could not be loaded. Please try again later.</p>
+      ) : !items.length && (
         <p className="py-12 text-center text-sm text-muted-foreground">
           No education information available.
         </p>

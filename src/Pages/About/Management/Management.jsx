@@ -1,56 +1,17 @@
 
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
 import TimelineCard from "./TimelineCard";
+import { Skeleton } from "@/components/ui/skeleton";
+import { getEducationPeriod } from "./educationIcons";
 
-const Management = () => {
-  const [managementData, setManagementData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState(false);
+const Management = ({ items = [], isLoading = false, isError = false }) => {
 
   const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    const fetchEducation = async () => {
-      try {
-        const response = await fetch("/Json/Management.json", {
-          signal: controller.signal,
-        });
-
-        if (!response.ok) {
-          throw new Error("Failed to load education data");
-        }
-
-        const data = await response.json();
-
-        if (!Array.isArray(data)) {
-          throw new Error("Invalid education data");
-        }
-
-        setManagementData(data);
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          console.error("Education data error:", error);
-          setLoadError(true);
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      }
-    };
-
-    fetchEducation();
-
-    return () => controller.abort();
-  }, []);
 
   return (
     <section
       aria-labelledby="management-mobile-heading"
-      aria-busy={loading}
+      aria-busy={isLoading}
       className="
         relative mx-auto max-w-7xl
         overflow-hidden
@@ -108,22 +69,9 @@ const Management = () => {
       </motion.header>
 
       {/* Loading State */}
-      {loading ? (
-        <div
-          role="status"
-          className="flex justify-center py-12"
-        >
-          <span className="
-            h-8 w-8 animate-spin rounded-full
-            border-2 border-primary/20
-            border-t-primary
-          " />
-
-          <span className="sr-only">
-            Loading education history...
-          </span>
-        </div>
-      ) : loadError ? (
+      {isLoading ? (
+        <div role="status" aria-label="Loading education history" className="mx-auto max-w-3xl space-y-6"><span className="sr-only">Loading education history...</span>{Array.from({ length: 4 }, (_, index) => <div key={index} className="flex gap-4"><Skeleton className="h-10 w-10 shrink-0 rounded-full" /><div className="flex-1 space-y-3 rounded-xl border border-border bg-card p-5"><Skeleton className="h-5 w-2/3" /><Skeleton className="h-4 w-1/3" /><Skeleton className="h-4 w-full" /></div></div>)}</div>
+      ) : isError ? (
         <p
           role="alert"
           className="
@@ -137,7 +85,7 @@ const Management = () => {
           Education history could not be loaded.
           Please try again later.
         </p>
-      ) : managementData.length ? (
+      ) : items.length ? (
 
         /* Education Timeline */
         <div className="relative mx-auto max-w-3xl">
@@ -163,7 +111,7 @@ const Management = () => {
             space-y-6
             sm:space-y-7
           ">
-            {managementData.map((item, index) => {
+            {items.map((item, index) => {
               const isLeft = index % 2 === 0;
 
               return (
@@ -273,7 +221,7 @@ const Management = () => {
                         sm:hidden
                       " />
 
-                      {item.period || "Education"}
+                      {getEducationPeriod(item)}
                     </p>
 
                     {/* Reusable Card */}

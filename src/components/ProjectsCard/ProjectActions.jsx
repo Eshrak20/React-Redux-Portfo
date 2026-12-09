@@ -29,27 +29,17 @@ const ActionButton = ({
 }) => {
   const classes = {
     primary:
-      "bg-primary text-primary-foreground hover:opacity-90",
+      "site-button-primary",
 
     secondary:
-      "bg-card border border-border text-foreground hover:bg-muted",
+      "site-button-secondary",
 
     github:
       "bg-gray-900 text-white hover:bg-gray-800 dark:bg-gray-800 dark:hover:bg-gray-700",
   };
 
   const className = `
-    inline-flex
-    items-center
-    justify-center
-    gap-2
-    
-    px-5
-    py-3
-    font-medium
-    transition-all
-    duration-300
-    shadow-sm
+    site-button
     ${classes[variant]}
   `;
 
@@ -126,7 +116,7 @@ const ProjectActions = ({ project }) => {
         <motion.button
           {...buttonAnimation}
           onClick={() => window.open(window.location.href, "_blank")}
-          className="inline-flex items-center justify-center gap-2  border border-border bg-card px-5 py-3 font-medium text-foreground transition-all duration-300 hover:bg-muted"
+          className="site-button site-button-secondary"
         >
           <ExternalLink size={18} />
           Open in New Tab

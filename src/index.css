@@ -2,6 +2,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -202,6 +208,44 @@
 @layer utilities {
   .font-bengali {
     font-family: "Noto Sans Bengali", "Noto Sans", sans-serif;
+  }
+}
+
+/* ========================================
+   SHARED BUTTONS
+======================================== */
+
+@layer components {
+  .site-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold uppercase tracking-widest shadow-sm transition-all duration-300 outline-none;
+  }
+
+  .site-button:focus-visible {
+    @apply ring-2 ring-primary ring-offset-2;
+  }
+
+  .site-button:disabled {
+    @apply pointer-events-none cursor-not-allowed opacity-50;
+  }
+
+  .site-button-primary {
+    @apply bg-primary text-primary-foreground shadow-lg shadow-primary/20 hover:bg-foreground hover:text-background;
+  }
+
+  .site-button-secondary {
+    @apply border border-border bg-card text-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .site-button-outline {
+    @apply border border-border bg-background text-foreground hover:border-primary hover:text-primary;
+  }
+
+  .site-button-ghost {
+    @apply bg-transparent text-foreground shadow-none hover:bg-muted;
+  }
+
+  .site-button-icon {
+    @apply size-10 p-0;
   }
 }
 

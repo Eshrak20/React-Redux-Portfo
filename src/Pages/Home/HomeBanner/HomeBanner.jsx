@@ -126,7 +126,7 @@ const MobileBanner = () => {
           buttonClassName="h-10 w-10 rounded-full"
         />
 
-        <CumButton path="/contact" title="Let's Talk" />
+        <CumButton path="/contact" title="Let's Talk" align="left" buttonClassName="rounded-sm" />
       </div>
 
     </div>
@@ -193,7 +193,7 @@ const DesktopBanner = () => {
           </div>
 
           <div className="pt-1">
-            <CumButton path="/contact" title="Let's Talk" />
+            <CumButton path="/contact" title="Let's Talk" align="left" buttonClassName="rounded-sm" />
           </div>
         </div>
 

@@ -29,16 +29,20 @@ const TestimonialSection = ({ testimonial = [] }) => {
 
   const [selectedTestimonial, setSelectedTestimonial] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [testimonialPage, setTestimonialPage] = useState(0);
 
   const sliderRef = useRef(null);
+  const pageSize = 12;
+  const pageCount = isHomePage ? Math.ceil(testimonial.length / pageSize) : 1;
   const displayedTestimonials = isHomePage
-    ? testimonial.slice(0, 4)
+    ? testimonial.slice(testimonialPage * pageSize, (testimonialPage + 1) * pageSize)
     : testimonial;
 
   const canSlide = displayedTestimonials.length > 1;
 
   // Reset slider when testimonial data changes.
   useEffect(() => {
+    setTestimonialPage(0);
     setActiveIndex(0);
 
     if (sliderRef.current) {
@@ -47,7 +51,25 @@ const TestimonialSection = ({ testimonial = [] }) => {
         behavior: "instant",
       });
     }
-  }, [displayedTestimonials.length]);
+  }, [testimonial.length, isHomePage]);
+
+  useEffect(() => {
+    setActiveIndex(0);
+    sliderRef.current?.scrollTo({
+      left: 0,
+      behavior: "instant",
+    });
+  }, [testimonialPage]);
+
+  const changeTestimonialPage = (direction) => {
+    setTestimonialPage((currentPage) => {
+      const nextPage = currentPage + direction;
+      if (nextPage < 0) return pageCount - 1;
+      if (nextPage >= pageCount) return 0;
+      return nextPage;
+    });
+    setActiveIndex(0);
+  };
 
   // Track the currently visible mobile card.
   const handleScroll = () => {
@@ -182,18 +204,24 @@ const TestimonialSection = ({ testimonial = [] }) => {
         {/* Mobile carousel */}
         <div className="md:hidden">
 
-          <div
-            ref={sliderRef}
-            onScroll={handleScroll}
-            className="
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={testimonialPage}
+              initial={{ opacity: 0, x: testimonialPage > 0 ? 30 : -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: testimonialPage > 0 ? -30 : 30 }}
+              transition={{ duration: 0.3 }}
+              ref={sliderRef}
+              onScroll={handleScroll}
+              className="
               -mx-4 flex snap-x snap-mandatory gap-4
               overflow-x-auto px-4 pb-5
               scroll-smooth
               [scrollbar-width:none]
               [&::-webkit-scrollbar]:hidden
             "
-          >
-            {displayedTestimonials.map((item) => (
+            >
+              {displayedTestimonials.map((item) => (
               <div
                 key={item.id}
                 data-testimonial-card
@@ -205,8 +233,9 @@ const TestimonialSection = ({ testimonial = [] }) => {
                   onClick={() => setSelectedTestimonial(item)}
                 />
               </div>
-            ))}
-          </div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
 
           {/* Mobile slider controls */}
           {canSlide && (
@@ -222,7 +251,7 @@ const TestimonialSection = ({ testimonial = [] }) => {
                   onClick={() => navigateSlider(-1)}
                   disabled={activeIndex === 0}
                   aria-label="Previous testimonial"
-                  className="flex h-9 w-9 items-center justify-center border border-gray-200 text-gray-600 transition hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 dark:border-gray-700 dark:text-gray-300"
+                  className="site-button site-button-outline site-button-icon h-9 w-9 text-gray-600 dark:text-gray-300"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -232,7 +261,7 @@ const TestimonialSection = ({ testimonial = [] }) => {
                   onClick={() => navigateSlider(1)}
                   disabled={activeIndex === displayedTestimonials.length - 1}
                   aria-label="Next testimonial"
-                  className="flex h-9 w-9 items-center justify-center border border-gray-200 text-gray-600 transition hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 dark:border-gray-700 dark:text-gray-300"
+                  className="site-button site-button-outline site-button-icon h-9 w-9 text-gray-600 dark:text-gray-300"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -243,6 +272,7 @@ const TestimonialSection = ({ testimonial = [] }) => {
 
         {/* Tablet and desktop grid */}
         <motion.div
+          key={testimonialPage}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
@@ -285,6 +315,44 @@ const TestimonialSection = ({ testimonial = [] }) => {
             </motion.div>
           ))}
         </motion.div>
+
+        {/* Home testimonial pagination */}
+        {isHomePage && pageCount > 1 && (
+          <div className="mt-9 flex flex-col items-center gap-4 sm:mt-12">
+            <p className="text-sm text-muted-foreground" aria-live="polite">
+              Showing {testimonialPage * pageSize + 1}–
+              {Math.min((testimonialPage + 1) * pageSize, testimonial.length)} of {testimonial.length}
+            </p>
+
+            <div className="flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => changeTestimonialPage(-1)}
+                aria-label="Show previous testimonials"
+                className="site-button site-button-outline site-button-icon"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => changeTestimonialPage(1)}
+                className="site-button site-button-primary"
+              >
+                View {testimonialPage === pageCount - 1 ? "First" : "Next"} {testimonialPage === pageCount - 1 ? "12" : Math.min(pageSize, testimonial.length - (testimonialPage + 1) * pageSize)} Testimonials
+              </button>
+
+              <button
+                type="button"
+                onClick={() => changeTestimonialPage(1)}
+                aria-label="Show next testimonials"
+                className="site-button site-button-outline site-button-icon"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* View all */}
         {isHomePage && (
@@ -456,7 +524,7 @@ const TestimonialSection = ({ testimonial = [] }) => {
                   <button
                     type="button"
                     onClick={() => setSelectedTestimonial(null)}
-                    className="flex-1 border border-gray-200 px-5 py-3 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+                    className="site-button site-button-outline flex-1 text-gray-700 dark:text-gray-300"
                   >
                     Close
                   </button>
@@ -466,7 +534,7 @@ const TestimonialSection = ({ testimonial = [] }) => {
                       href={selectedTestimonial.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 bg-primary px-5 py-3 text-center text-sm font-medium text-white transition hover:bg-primary/90"
+                      className="site-button site-button-primary flex-1 text-center"
                     >
                       Visit Client Website
                     </a>

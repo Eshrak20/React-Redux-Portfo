@@ -63,7 +63,7 @@ const PhoneModal = ({ open, onClose }) => {
             <div className="mt-6 grid grid-cols-2 gap-3">
               <a
                 href={`tel:${phoneNumber.replace(/\s+/g, "")}`}
-                className="flex items-center justify-center gap-2  bg-primary py-3 text-primary-foreground"
+                className="site-button site-button-primary w-full"
               >
                 <Phone size={18} />
                 Call
@@ -71,7 +71,7 @@ const PhoneModal = ({ open, onClose }) => {
 
               <button
                 onClick={handleCopy}
-                className="flex items-center justify-center gap-2  border border-primary/20 py-3 text-primary"
+                className="site-button site-button-outline w-full border-primary/20 text-primary"
               >
                 {copied ? <Check size={18} /> : <Copy size={18} />}
                 {copied ? "Copied" : "Copy"}

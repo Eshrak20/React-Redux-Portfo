@@ -1,9 +1,8 @@
-import React from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const CumButton = ({ path, title, onClick, loading = false }) => {
+const CumButton = ({ path, title, onClick, loading = false, align = "center", buttonClassName = "" }) => {
   const ButtonContent = (
     <motion.button
       whileHover={{ scale: 1.02 }}
@@ -11,7 +10,7 @@ const CumButton = ({ path, title, onClick, loading = false }) => {
       type="button"
       onClick={onClick}
       disabled={loading}
-      className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-primary px-6 py-3 lg:px-10 lg:py-3 text-primary-foreground dark:hover:text-primary text shadow-lg shadow-primary/20 transition-all duration-300 disabled:opacity-50 "
+      className={`site-button site-button-primary group relative gap-3 overflow-hidden lg:px-10 ${buttonClassName}`}
     >
       {/* Text */}
       <span className="relative z-10 flex items-center gap-2 text-[16px] font-bold uppercase tracking-widest">
@@ -34,7 +33,7 @@ const CumButton = ({ path, title, onClick, loading = false }) => {
 
   return (
     <motion.div
-      className="mt-10 text-center"
+      className={`mt-10 ${align === "left" ? "text-left" : "text-center"}`}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}

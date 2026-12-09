@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { useGetCoursesAndCertificationsQuery } from "@/redux/api/educationApi";
 import { Button } from "@/components/ui/button";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import EducationSkeleton from "@/components/skeletons/EducationSkeleton";
 
 const fieldClass = "w-full rounded-md border border-border bg-background px-3 py-2 text-sm";
 
 export default function CoursesAndCertifications() {
-  const [filters, setFilters] = useState({});
+  const [filters, setFilters] = useState({ search: "" });
+  const debouncedSearch = useDebouncedValue(filters.search?.trim() ?? "");
   const { currentData, isFetching, isError, refetch } =
-    useGetCoursesAndCertificationsQuery(filters);
+    useGetCoursesAndCertificationsQuery({ ...filters, search: debouncedSearch });
   const records = currentData?.data ?? currentData;
   const courses = Array.isArray(records) ? records : [];
   const [dateError, setDateError] = useState("");
@@ -37,7 +40,14 @@ export default function CoursesAndCertifications() {
       >
         <label className="grid gap-1.5 text-sm font-medium">
           Search
-          <input name="search" type="search" placeholder="e.g. Laravel" className={fieldClass} />
+          <input
+            name="search"
+            type="search"
+            value={filters.search ?? ""}
+            onChange={(event) => setFilters((previous) => ({ ...previous, search: event.target.value }))}
+            placeholder="e.g. Laravel"
+            className={fieldClass}
+          />
         </label>
         <label className="grid gap-1.5 text-sm font-medium">
           Type
@@ -62,7 +72,7 @@ export default function CoursesAndCertifications() {
       </form>
 
       {dateError && <p role="alert" className="mt-3 text-sm text-destructive">{dateError}</p>}
-      {isFetching && <p role="status" className="mt-5 text-sm text-muted-foreground">Loading courses and certifications…</p>}
+      {isFetching && courses.length === 0 && <EducationSkeleton />}
       {isError && (
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <p role="alert">Courses and certifications could not be loaded.</p>

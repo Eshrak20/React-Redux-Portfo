@@ -32,7 +32,7 @@ const BlogCardUI = ({blog, language = "bn"}) => {
                     <img
                         src={image}
                         alt={title}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         className="h-full w-full object-cover"
                         onError={(e) => {

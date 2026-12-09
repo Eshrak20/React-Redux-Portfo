@@ -168,7 +168,7 @@ const GetInTouchSection = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-3 bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+                  className="site-button site-button-primary min-h-12 w-full gap-3 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
                 >
                   {loading ? "Sending message…" : "Send message"}
                   <Send aria-hidden="true" size={16} />

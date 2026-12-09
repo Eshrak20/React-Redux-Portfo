@@ -3,9 +3,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const ProjectSkeletons = () => {
   return (
-    <div className="bg-white">
+    <div aria-label="Loading projects" aria-busy="true" className="min-h-screen bg-background">
       {/* ================= Banner Skeleton ================= */}
-      <div className="relative h-[80vh] w-full overflow-hidden bg-black">
+      <div className="relative hidden h-[50vh] w-full overflow-hidden bg-muted md:block">
         <Skeleton className="absolute inset-0 rounded-none bg-slate-900" />
         <div className="absolute inset-0 bg-linear-to-b from-black/40 via-black/60 to-black/90" />
 
@@ -17,43 +17,42 @@ const ProjectSkeletons = () => {
       </div>
 
       {/* ================= Filter Section Skeleton ================= */}
-      <div className="relative z-30 -mt-24 px-6">
-        <div className="max-w-4xl mx-auto bg-white shadow-[0_20px_50px_rgba(0,0,0,0.1)] p-8 md:p-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
-            {[1, 2, 3].map((i) => (
+      <div className="relative z-30 px-4 py-3 sm:px-6 md:-mt-24 md:py-0">
+        <div className="mx-auto max-w-5xl border border-border bg-card p-5 shadow-lg sm:p-8">
+          <div className="grid grid-cols-1 items-end gap-5 md:grid-cols-2 lg:grid-cols-6">
+            {[1, 2, 3, 4, 5].map((i) => (
               <div key={i} className="flex flex-col gap-2">
-                <Skeleton className="h-3 w-24 bg-slate-300" />
-                <Skeleton className="h-[52px] w-full rounded-none bg-slate-200" />
+                <Skeleton className="h-3 w-24" />
+                <Skeleton className="h-12 w-full rounded-xl" />
               </div>
             ))}
 
             {/* Reset Button */}
-            <Skeleton className="h-[52px] w-full rounded-none bg-slate-800" />
+            <Skeleton className="h-12 w-full rounded-xl" />
           </div>
         </div>
       </div>
 
       {/* ================= Project Cards Skeleton ================= */}
-      <section className="max-w-7xl mx-auto px-6 py-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
-          {[1, 2, 3, 4].map((i) => (
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {Array.from({ length: 6 }, (_, i) => (
             <div
               key={i}
-              className={`rounded-3xl overflow-hidden bg-white
-                ${i % 2 === 0 ? "md:translate-y-24" : ""}`}
+              className="overflow-hidden border border-border bg-card"
             >
               {/* Image Skeleton */}
-              <Skeleton className="h-100 lg:h-125 w-full rounded-none bg-slate-300" />
+              <Skeleton className="aspect-[18/10] w-full rounded-none" />
 
               {/* Content Skeleton */}
-              <div className="p-8 lg:p-10 space-y-4">
-                <Skeleton className="h-8 w-3/4 bg-slate-800" />
-                <Skeleton className="h-5 w-full bg-slate-400" />
-                <Skeleton className="h-5 w-5/6 bg-slate-400" />
+              <div className="space-y-4 p-4 sm:p-5">
+                <Skeleton className="h-6 w-4/5" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-5/6" />
 
                 <div className="pt-4 flex justify-between">
-                  <Skeleton className="h-4 w-24 bg-slate-500" />
-                  <Skeleton className="h-4 w-20 bg-slate-500" />
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-4 w-5" />
                 </div>
               </div>
             </div>

@@ -4,7 +4,7 @@ import * as FaIcons from "react-icons/fa";
 
 const SocialIcons = ({
   className = "",
-  buttonClassName = "",
+  buttonClassName = "rounded-sm",
   iconSize = 20,
   socialLinks: providedLinks,
 }) => {

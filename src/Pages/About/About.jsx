@@ -4,6 +4,7 @@ import MiniAboutSkeleton from "@/components/skeletons/MiniAboutSkeleton";
 import { useGetAboutQuery } from "@/redux/api/aboutApi";
 import { useGetGalleryImageQuery, useGetGalleryVideoQuery } from "@/redux/api/galleryApi";
 import { useGetHomeMetricsQuery } from "@/redux/api/homeApi";
+import { useGetEducationItemsQuery } from "@/redux/api/portfolioApi";
 import { useEffect } from "react";
 import Gallery from "./Gallery/Gallery";
 import GalleryVideos from "./Gallery/GalleryVideos";
@@ -25,6 +26,11 @@ const About = () => {
     useGetHomeMetricsQuery();
   const { data: galleryImageData } = useGetGalleryImageQuery();
   const { data: galleryVideoData } = useGetGalleryVideoQuery();
+  const {
+    data: educationData,
+    isLoading: educationLoading,
+    isError: educationError,
+  } = useGetEducationItemsQuery();
 
   return (
     <>
@@ -47,8 +53,16 @@ const About = () => {
           />
         )}
        <div id="bildungsweg" className="scroll-mt-24">
-  <DesktopManagment />
-  <Management />
+  <DesktopManagment
+    items={educationData?.data}
+    isLoading={educationLoading}
+    isError={educationError}
+  />
+  <Management
+    items={educationData?.data}
+    isLoading={educationLoading}
+    isError={educationError}
+  />
 </div>
         <Gallery galleryImageData={galleryImageData?.data} />
         <GalleryVideos galleryVideoData={galleryVideoData?.data} pageSize={6} />

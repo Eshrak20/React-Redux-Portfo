@@ -46,7 +46,7 @@ export default function MessageSuccess({ show, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 min-h-11 w-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="site-button site-button-primary mt-6 min-h-11 w-full"
         >
           Done
         </button>

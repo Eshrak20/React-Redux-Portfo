@@ -5,6 +5,7 @@ import projectImg from "../../assets/BannerImages/mainB.jpg";
 import ProjectsCard from "@/components/ProjectsCard/ProjectsCard";
 import ProjectSkeletons from "@/components/skeletons/projectSkeletons";
 import { useGetAllProjectsQuery } from "@/redux/api/projectApi";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 
 import CommonBanner from "../../components/commonBanner/commonBanner";
 import FilterSection from "./FilterSection/FilterSection";
@@ -22,6 +23,7 @@ const Projects = () => {
     is_featured: "",
     sort: "latest",
   });
+  const debouncedSearch = useDebouncedValue(filters.search.trim());
 
   useEffect(() => {
     window.scrollTo({
@@ -44,7 +46,7 @@ const Projects = () => {
     page,
     per_page: 6,
 
-    search: filters.search.trim() || undefined,
+    search: debouncedSearch || undefined,
 
     project_type: filters.project_type || undefined,
 

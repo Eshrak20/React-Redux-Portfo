@@ -8,6 +8,7 @@ import {
   getExcerpt,
 } from "@/Pages/Blogs/BlogsCard/blogUtils.js";
 import DetBlogs from "./DetBlogs";
+import BlogDetailSkeleton from "@/components/skeletons/BlogDetailSkeleton";
 
 const MainBlog = () => {
   const [language, setLanguage] = useState("bn");
@@ -86,16 +87,8 @@ const MainBlog = () => {
     };
   }, [blog, language]);
 
-  // 🔥 Loading state (better UX)
   if (isLoading || isFetching) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-300">
-        <div className="text-center">
-          <div className="w-10 h-10 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          Loading blog...
-        </div>
-      </div>
-    );
+    return <BlogDetailSkeleton />;
   }
 
   // ❌ Error state

@@ -2,6 +2,7 @@
 import { Outlet } from "react-router";
 import { useGetSettingsDataQuery, useGetSocialLinksQuery } from "./redux/api/homeApi";
 
+import VisitorChat from "./components/VisitorChat/VisitorChat";
 import Footer from "./shared/Footer/Footer";
 import Navbar from "./shared/Navbar/Navbar";
 
@@ -29,6 +30,8 @@ const App = () => {
       <main className="min-w-0 w-full flex-1">
         <Outlet />
       </main>
+
+      <VisitorChat />
 
       {/* Global Footer */}
       <Footer

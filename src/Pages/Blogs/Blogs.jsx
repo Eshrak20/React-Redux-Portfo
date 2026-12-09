@@ -9,6 +9,7 @@ import BlogsCard from "./BlogsCard/BlogsCard";
 
 import BlogCardSkeleton from "@/components/skeletons/BlogCardSkeleton.jsx";
 import { useGetBlogsQuery } from "@/redux/api/blogApi";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 
 const Blogs = () => {
   const [perPage, setPerPage] = useState(() =>
@@ -45,11 +46,12 @@ const Blogs = () => {
     category: "",
     sort: "latest",
   });
+  const debouncedSearch = useDebouncedValue(filters.search.trim());
 
   const { data, isLoading, isFetching } = useGetBlogsQuery({
     page,
     perPage,
-    search: filters.search.trim(),
+    search: debouncedSearch,
     status: filters.status,
     category: filters.category,
     sort: filters.sort,

@@ -1,28 +1,9 @@
 
-import {
-    FaExternalLinkAlt,
-    FaGraduationCap,
-    FaLaptopCode,
-    FaSchool,
-    FaUniversity,
-} from "react-icons/fa";
-
-import {
-    SiCodeforces,
-    SiLaravel,
-} from "react-icons/si";
-
-const icons = {
-  FaUniversity,
-  FaSchool,
-  FaGraduationCap,
-  FaLaptopCode,
-  SiLaravel,
-  SiCodeforces,
-};
+import { FaExternalLinkAlt } from "react-icons/fa";
+import { educationIcons, getEducationPeriod } from "./educationIcons";
 
 const TimelineCard = ({ item, index }) => {
-  const Icon = icons[item.icon] || FaGraduationCap;
+  const Icon = educationIcons[item.icon];
 
   return (
     <article
@@ -107,13 +88,13 @@ const TimelineCard = ({ item, index }) => {
 
           sm:h-12 sm:w-12
         ">
-          <Icon aria-hidden="true" />
+          {Icon && <Icon aria-hidden="true" />}
         </div>
 
         {/* External Link */}
-        {item.link && (
+        {item.credential_url && (
           <a
-            href={item.link}
+            href={item.credential_url}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Visit ${item.title}`}
@@ -220,6 +201,12 @@ const TimelineCard = ({ item, index }) => {
             {item.subtitle}
           </p>
         )}
+
+        <p className="relative z-10 mt-3 text-xs font-semibold tracking-wide text-primary transition-colors duration-500 group-hover:text-white sm:text-sm">
+          {getEducationPeriod(item)}
+        </p>
+
+        {item.logo && <img src={item.logo} alt={`${item.title} logo`} className="relative z-10 mt-4 h-9 max-w-28 object-contain object-left" loading="lazy" />}
 
         {/* Status */}
         {item.status && (
