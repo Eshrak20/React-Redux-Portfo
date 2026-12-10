@@ -15,7 +15,7 @@ import {
   MAX_DESCRIPTION_LENGTH,
 } from "./constants";
 
-export default function TestimonialForm({ compact = false }) {
+export default function TestimonialForm({ title = "Leave a testimonial" }) {
   const titleId = useId();
 
   const {
@@ -33,16 +33,12 @@ export default function TestimonialForm({ compact = false }) {
     setImages,
     clearReceipt,
     submitTestimonial,
-  } = useTestimonialForm(compact);
+  } = useTestimonialForm();
 
   return (
     <section
       aria-labelledby={titleId}
-      className={`relative mx-auto w-full rounded-2xl border border-border bg-card text-card-foreground shadow-sm ${
-        compact
-          ? "max-w-6xl p-6 sm:p-8"
-          : "max-w-7xl p-6 sm:p-10 lg:p-12"
-      }`}
+      className="relative mx-auto w-full max-w-7xl md:rounded-2xl md:border border-border bg-card p-6 text-card-foreground md:shadow-sm sm:p-10 lg:p-12"
     >
       {/* Header */}
       <div className="mb-8">
@@ -54,9 +50,7 @@ export default function TestimonialForm({ compact = false }) {
           id={titleId}
           className="text-3xl font-bold tracking-tight sm:text-4xl"
         >
-          {compact
-            ? "Share your experience"
-            : "Leave a testimonial"}
+          {title}
         </h2>
 
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
@@ -70,12 +64,7 @@ export default function TestimonialForm({ compact = false }) {
         onSubmit={submitTestimonial}
         className="space-y-7"
       >
-        <div
-          className={`grid gap-7 ${
-            compact
-              ? "grid-cols-1"
-              : "grid-cols-1 lg:grid-cols-2 lg:gap-10"
-          }`}
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-2 lg:gap-10"
         >
           {/* Left column */}
           <div className="min-w-0 space-y-6">
@@ -117,7 +106,7 @@ export default function TestimonialForm({ compact = false }) {
                 onChange={(event) =>
                   setDescription(event.target.value)
                 }
-                rows={compact ? 4 : 8}
+                rows={8}
                 placeholder="Tell us about your experience..."
                 className={`${fieldClass} min-h-32 resize-y`}
               />
@@ -130,12 +119,7 @@ export default function TestimonialForm({ compact = false }) {
           </div>
 
           {/* Right column */}
-          {!compact && (
-            <ImageUploader
-              images={images}
-              onChange={setImages}
-            />
-          )}
+          <ImageUploader images={images} onChange={setImages} />
         </div>
 
         {/* Error notification */}

@@ -9,7 +9,7 @@ import {
     PHOTO_TYPES,
 } from "./constants";
 
-export default function useTestimonialForm(compact = false) {
+export default function useTestimonialForm() {
   const [createTestimonial, { isLoading }] =
     useCreateTestimonialMutation();
 
@@ -71,7 +71,7 @@ export default function useTestimonialForm(compact = false) {
 
     const trimmedName = name.trim();
     const trimmedDescription = description.trim();
-    const submittedImages = compact ? [] : [...images];
+    const submittedImages = [...images];
 
     // Validate testimonial data.
     if (

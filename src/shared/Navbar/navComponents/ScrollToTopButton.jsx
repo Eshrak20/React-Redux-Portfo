@@ -17,7 +17,7 @@ const ScrollToTopButton = ({ isVisible }) => {
           aria-label="Scroll to top"
           className="
                       fixed
-                      bottom-[calc(4.25rem+env(safe-area-inset-bottom))]
+                      bottom-[max(.75rem,env(safe-area-inset-bottom))]
                       right-4
                       z-[90]
                       flex h-9 w-9 items-center justify-center
@@ -32,7 +32,6 @@ const ScrollToTopButton = ({ isVisible }) => {
                       focus-visible:ring-offset-2
                       sm:right-5 sm:h-11 sm:w-11
                       md:h-12 md:w-12
-                      lg:bottom-20
                     "
         >
           <ArrowUp aria-hidden="true" className="h-4 w-4 sm:h-5 sm:w-5" />

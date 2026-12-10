@@ -1,8 +1,8 @@
+import AboutGallerySkeleton from "@/components/skeletons/AboutGallerySkeleton";
 import HomeBlogsSkeleton from "@/components/skeletons/HomeBlogsSkeleton";
 import HomeProjectsSkeleton from "@/components/skeletons/HomeProjectsSkeleton";
 import HomeServiceSkeleton from "@/components/skeletons/HomeServiceSkeleton";
 import HomeTestimonialSkeleton from "@/components/skeletons/HomeTestimonialSkeleton";
-import AboutGallerySkeleton from "@/components/skeletons/AboutGallerySkeleton";
 import { useGetBlogsQuery } from "@/redux/api/blogApi";
 import { useGetGalleryVideoQuery } from "@/redux/api/galleryApi";
 import { useGetServiceQuery } from "@/redux/api/homeApi";
@@ -81,8 +81,8 @@ const Home = () => {
         <>
           <TestimonialSection testimonial={testimonialData.data} />
           <section className="bg-background pb-14 sm:pb-16">
-            <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-              <TestimonialForm compact />
+            <div className="mx-auto w-full max-w-7xl px-0 sm:px-6 lg:px-8">
+              <TestimonialForm title="Share your experience" />
             </div>
           </section>
         </>

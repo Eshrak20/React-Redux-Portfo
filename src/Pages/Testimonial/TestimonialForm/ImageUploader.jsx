@@ -8,6 +8,11 @@ import {
 } from "lucide-react";
 import { useRef, useState } from "react";
 
+import {
+  getFileKey,
+  getImageFilesFromClipboard,
+  prepareImageFiles,
+} from "@/lib/imageUpload";
 import ImagePreview from "./ImagePreview";
 
 import {
@@ -15,10 +20,6 @@ import {
     MAX_PHOTO_SIZE,
     PHOTO_TYPES,
 } from "./constants";
-
-function getFileKey(file) {
-  return `${file.name}-${file.size}-${file.lastModified}`;
-}
 
 export default function ImageUploader({ images, onChange }) {
   const fileInputRef = useRef(null);
@@ -28,39 +29,15 @@ export default function ImageUploader({ images, onChange }) {
   const [error, setError] = useState("");
 
   function handleFiles(files) {
-    setError("");
-
-    const selectedFiles = Array.from(files);
-
-    const hasInvalidFiles = selectedFiles.some(
-      (file) =>
-        !PHOTO_TYPES.includes(file.type) ||
-        file.size > MAX_PHOTO_SIZE
-    );
-
-    if (hasInvalidFiles) {
-      setError(
-        "Only JPEG, PNG, WebP, or GIF images up to 1 MiB are allowed."
-      );
-      return;
-    }
-
-    const uniqueFiles = new Map(
-      images.map((file) => [getFileKey(file), file])
-    );
-
-    selectedFiles.forEach((file) => {
-      uniqueFiles.set(getFileKey(file), file);
+    const result = prepareImageFiles(files, images, {
+      acceptedTypes: PHOTO_TYPES,
+      maxFiles: MAX_PHOTOS,
+      maxFileSize: MAX_PHOTO_SIZE,
     });
 
-    const nextImages = Array.from(uniqueFiles.values());
+    setError(result.error);
 
-    if (nextImages.length > MAX_PHOTOS) {
-      setError(`You can upload a maximum of ${MAX_PHOTOS} photos.`);
-      return;
-    }
-
-    onChange(nextImages);
+    if (!result.error) onChange(result.files);
   }
 
   function removeImage(index) {
@@ -74,7 +51,17 @@ export default function ImageUploader({ images, onChange }) {
   }
 
   function openFilePicker() {
+    if (images.length >= MAX_PHOTOS) return;
     fileInputRef.current?.click();
+  }
+
+  function handlePaste(event) {
+    const pastedImages = getImageFilesFromClipboard(event.clipboardData.items);
+
+    if (pastedImages.length === 0) return;
+
+    event.preventDefault();
+    handleFiles(pastedImages);
   }
 
   function handleDragEnter(event) {
@@ -138,11 +125,22 @@ export default function ImageUploader({ images, onChange }) {
 
       {/* Drag and drop zone */}
       <div
+        role="button"
+        tabIndex={images.length >= MAX_PHOTOS ? -1 : 0}
+        aria-label="Upload testimonial photos"
+        onClick={openFilePicker}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openFilePicker();
+          }
+        }}
+        onPaste={handlePaste}
         onDragEnter={handleDragEnter}
         onDragOver={(event) => event.preventDefault()}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`flex min-h-52 flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-8 text-center transition-all duration-200 ${
+        className={`flex min-h-52 flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-8 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
           isDragging
             ? "scale-[1.01] border-primary bg-primary/10"
             : "border-border bg-muted/20 hover:border-primary/50 hover:bg-muted/40"
@@ -169,7 +167,10 @@ export default function ImageUploader({ images, onChange }) {
           <button
             type="button"
             disabled={images.length >= MAX_PHOTOS}
-            onClick={openFilePicker}
+            onClick={(event) => {
+              event.stopPropagation();
+              openFilePicker();
+            }}
             className="font-semibold text-primary underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:opacity-50"
           >
             Browse files
@@ -180,6 +181,8 @@ export default function ImageUploader({ images, onChange }) {
           JPEG, PNG, WebP or GIF
           <br />
           Maximum {MAX_PHOTOS} photos · 1 MiB per photo
+          <br />
+          You can copy and paste images from anywhere.
         </p>
       </div>
 

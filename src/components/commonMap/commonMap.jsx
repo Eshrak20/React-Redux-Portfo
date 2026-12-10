@@ -20,7 +20,7 @@ const CommonMap = ({
   street_view_embed,
   loading = false,
 }) => {
-  const [showStreetView, setShowStreetView] = useState(false);
+  const [showStreetView, setShowStreetView] = useState(true);
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const mapUrl = google_map_embed?.trim();
   const streetUrl = street_view_embed?.trim();

@@ -1,3 +1,4 @@
+import { ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 
@@ -127,41 +128,47 @@ export default function GoogleAnalytics({ settings }) {
       <button
         type="button"
         onClick={() => setShowPreferences((visible) => !visible)}
-        className="fixed right-4 top-24 z-[100] rounded-full border border-border bg-background px-3 py-2 text-xs text-foreground shadow-md sm:right-6"
+        className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] right-4 z-[100] grid h-12 w-12 place-items-center rounded-full border border-border bg-background text-foreground shadow-md transition hover:border-primary hover:text-primary sm:right-5"
         aria-expanded={showPreferences}
         aria-controls="analytics-consent-panel"
+        aria-label="Privacy settings"
+        title="Privacy settings"
       >
-        Privacy settings
+        <ShieldCheck aria-hidden="true" size={20} />
       </button>
       {showPreferences && (
-        <section
-          id="analytics-consent-panel"
-          aria-label="Analytics privacy settings"
-          className="fixed right-4 top-36 z-[100] w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-border bg-background p-4 text-foreground shadow-xl sm:right-6"
-        >
-          <h2 className="text-sm font-semibold">Analytics preferences</h2>
-          <p className="mt-2 text-xs leading-5 text-muted-foreground">
-            Optional, privacy-limited analytics help measure site visits. No analytics
-            are sent unless you opt in. Page URLs omit query parameters and personal
-            information.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => updateConsent("accepted")}
-              className="rounded-md bg-primary px-3 py-2 text-xs font-medium text-primary-foreground"
-            >
-              Accept analytics
-            </button>
-            <button
-              type="button"
-              onClick={() => updateConsent("rejected")}
-              className="rounded-md border border-border px-3 py-2 text-xs font-medium"
-            >
-              Reject analytics
-            </button>
-          </div>
-        </section>
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/20 p-4 backdrop-blur-[2px]">
+          <section
+            id="analytics-consent-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Analytics privacy settings"
+            className="w-full max-w-md rounded-2xl border border-border bg-background p-5 text-foreground shadow-2xl shadow-slate-950/20 sm:p-6"
+          >
+            <h2 className="text-base font-semibold">Analytics preferences</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              Optional, privacy-limited analytics help measure site visits. No analytics
+              are sent unless you opt in. Page URLs omit query parameters and personal
+              information.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => updateConsent("accepted")}
+                className="rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
+              >
+                Accept analytics
+              </button>
+              <button
+                type="button"
+                onClick={() => updateConsent("rejected")}
+                className="rounded-lg border border-border px-4 py-2.5 text-sm font-medium transition hover:border-primary hover:text-primary"
+              >
+                Reject analytics
+              </button>
+            </div>
+          </section>
+        </div>
       )}
     </>
   );

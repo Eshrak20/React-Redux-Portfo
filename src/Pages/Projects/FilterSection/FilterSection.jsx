@@ -5,7 +5,6 @@ import {
     SheetClose,
     SheetContent,
     SheetDescription,
-    SheetFooter,
     SheetHeader,
     SheetTitle,
     SheetTrigger,
@@ -13,27 +12,18 @@ import {
 
 import { Filter, RotateCcw, Search, X } from "lucide-react";
 
-const FilterFields = ({
-    type,
-    filters,
-    updateFilter,
-    handleReset,
-    categories,
-    projectTypes,
-    projectCategories,
-    idPrefix,
-}) => {
+const SearchField = ({ type, filters, updateFilter, idPrefix }) => {
+    const isProject = type === "project";
+    const isTestimonial = type === "testimonial";
     const selectStyles =
-        "h-12 w-full appearance-none rounded-xl border border-border bg-background px-4 text-sm text-foreground shadow-sm outline-none transition-all duration-200 hover:border-primary/40 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20";
-
+        "h-12 w-full appearance-none rounded-sm border border-border bg-background px-4 text-sm text-foreground shadow-sm outline-none transition-all duration-200 hover:border-primary/40 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20";
     const labelStyles =
         "text-xs font-semibold uppercase tracking-wider text-muted-foreground";
 
-    const isProject = type === "project";
-    const searchField = (
+    return (
         <div className="flex flex-col gap-2 md:col-span-2 lg:col-span-2">
             <label htmlFor={`${idPrefix}-search`} className={labelStyles}>
-                Search {isProject ? "projects" : "articles"}
+                Search {isProject ? "projects" : isTestimonial ? "testimonials" : "articles"}
             </label>
             <div className="relative">
                 <Search
@@ -47,12 +37,32 @@ const FilterFields = ({
                     type="search"
                     value={filters.search ?? ""}
                     onChange={(event) => updateFilter("search", event.target.value)}
-                    placeholder={isProject ? "Search by name or description..." : "Search articles..."}
+                    placeholder={isProject ? "Search by name or description..." : isTestimonial ? "Search testimonials..." : "Search articles..."}
                     className={`${selectStyles} pl-11`}
                 />
             </div>
         </div>
     );
+};
+
+const FilterFields = ({
+    type,
+    filters,
+    updateFilter,
+    handleReset,
+    categories,
+    projectTypes,
+    projectCategories,
+    idPrefix,
+    showSearch = true,
+}) => {
+    const selectStyles =
+        "h-12 w-full appearance-none rounded-sm border border-border bg-background px-4 text-sm text-foreground shadow-sm outline-none transition-all duration-200 hover:border-primary/40 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20";
+
+    const labelStyles =
+        "text-xs font-semibold uppercase tracking-wider text-muted-foreground";
+
+    const isTestimonial = type === "testimonial";
 
     const renderSelect = (key, label, options, defaultLabel) => {
         const id = `${idPrefix}-${key}`;
@@ -85,7 +95,14 @@ const FilterFields = ({
 
     return (
         <>
-            {searchField}
+            {showSearch && (
+                <SearchField
+                    type={type}
+                    filters={filters}
+                    updateFilter={updateFilter}
+                    idPrefix={idPrefix}
+                />
+            )}
 
             {type === "blog" ? (
                 <>
@@ -106,6 +123,16 @@ const FilterFields = ({
                         "All categories",
                     )}
                 </>
+            ) : isTestimonial ? (
+                renderSelect(
+                    "star",
+                    "Rating",
+                    [1, 2, 3, 4, 5].map((rating) => ({
+                        id: String(rating),
+                        name: `${rating} ${rating === 1 ? "star" : "stars"}`,
+                    })),
+                    "All ratings",
+                )
             ) : (
                 <>
                     {renderSelect(
@@ -137,20 +164,27 @@ const FilterFields = ({
             {renderSelect(
                 "sort",
                 "Sort By",
-                [
-                    { id: "latest", name: "Latest" },
-                    { id: "oldest", name: "Oldest" },
-                    { id: "featured", name: "Featured" },
-                    { id: "not_featured", name: "Not Featured" },
-                ],
-                "Latest",
+                isTestimonial
+                    ? [
+                          { id: "newest", name: "Newest" },
+                          { id: "oldest", name: "Oldest" },
+                          { id: "highest_rated", name: "Highest rated" },
+                          { id: "lowest_rated", name: "Lowest rated" },
+                      ]
+                    : [
+                          { id: "latest", name: "Latest" },
+                          { id: "oldest", name: "Oldest" },
+                          { id: "featured", name: "Featured" },
+                          { id: "not_featured", name: "Not Featured" },
+                      ],
+                isTestimonial ? "Newest" : "Latest",
             )}
 
             <Button
                 type="button"
                 variant="outline"
                 onClick={handleReset}
-                className="h-12 w-full gap-2 rounded-xl border-border text-sm transition-colors hover:border-primary hover:text-primary"
+                className="h-12 w-full gap-2 rounded-sm border-border text-sm transition-colors hover:border-primary hover:text-primary"
             >
                 <RotateCcw className="h-4 w-4" />
                 Reset filters
@@ -166,6 +200,7 @@ const FilterSection = ({
     categories = [],
     projectTypes = [],
     projectCategories = [],
+    overlap = true,
 }) => {
     const updateFilter = (key, value) => {
         setFilters((previous) => ({
@@ -183,7 +218,13 @@ const FilterSection = ({
                       category: "",
                       sort: "latest",
                   }
-                : {
+                : type === "testimonial"
+                  ? {
+                        search: "",
+                        star: "",
+                        sort: "newest",
+                    }
+                  : {
                       search: "",
                       project_type: "",
                       project_category: "",
@@ -198,7 +239,9 @@ const FilterSection = ({
             ? Number(Boolean(filters.search)) +
               Number(Boolean(filters.status)) +
               Number(Boolean(filters.category))
-            : Number(Boolean(filters.project_type)) +
+            : type === "testimonial"
+              ? Number(Boolean(filters.search)) + Number(Boolean(filters.star))
+              : Number(Boolean(filters.project_type)) +
               Number(Boolean(filters.project_category)) +
               Number(Boolean(filters.is_featured));
 
@@ -213,14 +256,27 @@ const FilterSection = ({
     };
 
     return (
-        <section className="relative z-30 px-4 py-3 sm:px-6 md:-mt-24 md:py-0">
+        <section className={`relative z-30 px-4 py-3 sm:px-6 md:py-0 ${overlap ? "md:-mt-24" : "md:mt-0"}`}>
             <div className="mx-auto max-w-5xl">
 
                 {/* Mobile Filter */}
+                <div className="mb-4 md:hidden">
+                    <SearchField
+                        type={type}
+                        filters={filters}
+                        updateFilter={updateFilter}
+                        idPrefix="mobile-search"
+                    />
+                </div>
+
                 <div className="mb-5 flex items-center justify-between gap-4 md:hidden">
                     <p className="text-sm text-muted-foreground">
                         Find the right{" "}
-                        {type === "blog" ? "article" : "project"}
+                        {type === "blog"
+                            ? "article"
+                            : type === "testimonial"
+                              ? "testimonial"
+                              : "project"}
                     </p>
 
                     <Sheet>
@@ -228,7 +284,7 @@ const FilterSection = ({
                             <Button
                                 type="button"
                                 variant="outline"
-                                className="relative h-11 gap-2 rounded-xl border-border px-5 shadow-sm transition-all hover:border-primary hover:text-primary"
+                                className="relative h-11 gap-2 rounded-sm border-border px-5 shadow-sm transition-all hover:border-primary hover:text-primary"
                             >
                                 <Filter className="h-4 w-4" />
                                 Filters
@@ -243,7 +299,8 @@ const FilterSection = ({
 
                         <SheetContent
                             side="right"
-                            className="flex h-dvh w-[min(90vw,400px)] flex-col gap-0 border-l border-border bg-background p-0 sm:max-w-[400px]"
+                            showCloseButton={false}
+                            className="flex h-dvh w-screen max-w-none flex-col gap-0 rounded-sm border-l border-border bg-background p-0"
                         >
                             {/* Header */}
                             <SheetHeader className="shrink-0 border-b border-border px-6 py-6 text-left">
@@ -267,7 +324,7 @@ const FilterSection = ({
                                             type="button"
                                             variant="ghost"
                                             size="icon"
-                                            className="h-9 w-9 shrink-0 rounded-full hover:bg-muted"
+                                            className="h-9 w-9 shrink-0 rounded-sm hover:bg-muted"
                                             aria-label="Close filters"
                                         >
                                             <X className="h-5 w-5" />
@@ -282,23 +339,21 @@ const FilterSection = ({
                                     <FilterFields
                                         {...sharedFields}
                                         idPrefix="mobile-filter"
+                                        showSearch={false}
                                     />
+
+                                    <SheetClose asChild>
+                                        <Button
+                                            type="button"
+                                            className="h-12 w-full rounded-sm font-semibold shadow-sm transition-all"
+                                        >
+                                            Show Results
+                                            {activeFilterCount > 0 &&
+                                                ` (${activeFilterCount})`}
+                                        </Button>
+                                    </SheetClose>
                                 </div>
                             </div>
-
-                            {/* Sticky Footer */}
-                            <SheetFooter className="shrink-0 border-t border-border bg-background p-5">
-                                <SheetClose asChild>
-                                    <Button
-                                        type="button"
-                                        className="h-12 w-full rounded-xl font-semibold shadow-sm transition-all"
-                                    >
-                                        Show Results
-                                        {activeFilterCount > 0 &&
-                                            ` (${activeFilterCount})`}
-                                    </Button>
-                                </SheetClose>
-                            </SheetFooter>
                         </SheetContent>
                     </Sheet>
                 </div>

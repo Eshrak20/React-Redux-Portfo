@@ -1,5 +1,7 @@
 import logoL from "@/assets/title/eg1.png";
 import logoD from "@/assets/title/eg2.png";
+import GoogleAnalytics from "@/components/Analytics/GoogleAnalytics";
+import VisitorChat from "@/components/VisitorChat/VisitorChat";
 import { WHATSAPP_NUMBER } from "@/data/emailGreating";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useMatch } from "react-router-dom";
@@ -152,9 +154,13 @@ const Navbar = ({ settingData }) => {
         phoneNumber={phoneNumber}
       />
 
-      <ScrollToTopButton isVisible={showTopButton} />
+      <GoogleAnalytics settings={settingData} />
 
+      <VisitorChat secondaryPhone={settingData?.secondary_phone} />
+
+      <ScrollToTopButton isVisible={showTopButton} />
       <FloatingWhatsapp phoneNumber={phoneNumber} />
+
     </>
   );
 };

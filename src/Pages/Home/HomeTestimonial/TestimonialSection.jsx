@@ -4,19 +4,19 @@ import Title from "@/components/Title/Title";
 import TestimonialCard from "./TestimonialCard";
 
 import {
-    AnimatePresence,
-    motion,
-    useReducedMotion,
+  AnimatePresence,
+  motion,
+  useReducedMotion,
 } from "framer-motion";
 
 import {
-    Calendar,
-    ChevronLeft,
-    ChevronRight,
-    Quote,
-    Star,
-    User,
-    X,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Quote,
+  Star,
+  User,
+  X,
 } from "lucide-react";
 
 import { useEffect, useRef, useState } from "react";
