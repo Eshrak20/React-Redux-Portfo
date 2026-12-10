@@ -1,13 +1,30 @@
-import { Share2, X } from "lucide-react";
-import { useState } from "react";
+import { Share2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import SocialShareButtons from "./SocialShareButtons";
 
 const BlogMobileShare = ({title, summary, contentType = "article"}) => {
     const [isOpen, setIsOpen] = useState(false);
+    const shareRef = useRef(null);
     const panelId = `mobile-${contentType}-share`;
 
+    useEffect(() => {
+        if (!isOpen) return undefined;
+
+        const closeOnOutsidePointer = (event) => {
+            if (!shareRef.current?.contains(event.target)) {
+                setIsOpen(false);
+            }
+        };
+
+        document.addEventListener("pointerdown", closeOnOutsidePointer);
+
+        return () => {
+            document.removeEventListener("pointerdown", closeOnOutsidePointer);
+        };
+    }, [isOpen]);
+
     return (
-        <div className="print-hidden fixed bottom-5 left-4 z-50 lg:hidden">
+        <div ref={shareRef} className="print-hidden fixed bottom-[calc(12rem+env(safe-area-inset-bottom))] right-4 z-[110] lg:hidden md:bottom-[calc(8rem+env(safe-area-inset-bottom))]">
             {isOpen && (
                 <div
                     id={panelId}
@@ -30,11 +47,7 @@ const BlogMobileShare = ({title, summary, contentType = "article"}) => {
                 onClick={() => setIsOpen((open) => !open)}
                 className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
-                {isOpen ? (
-                    <X aria-hidden="true" className="h-5 w-5" />
-                ) : (
-                    <Share2 aria-hidden="true" className="h-5 w-5" />
-                )}
+                <Share2 aria-hidden="true" className="h-5 w-5" />
             </button>
         </div>
     );

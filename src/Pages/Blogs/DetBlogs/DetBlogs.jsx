@@ -213,7 +213,7 @@ const DetBlogs = ({ blog, language = "bn", onLanguageChange }) => {
                     </aside>
 
                     {/* Blog Banner: Main Content Column */}
-                    <div className="hidden md:flex min-w-0 lg:col-start-2 lg:row-start-1 xl:col-start-2 xl:row-start-1">
+                    <div className="print-hidden hidden md:flex min-w-0 lg:col-start-2 lg:row-start-1 xl:col-start-2 xl:row-start-1">
                         <BlogBanner blog={blog} language={language} />
                     </div>
 
@@ -246,6 +246,8 @@ const DetBlogs = ({ blog, language = "bn", onLanguageChange }) => {
                         }`}
                     >
                         <BlogPrintHeader
+                            authorName={authorName}
+                            publishedAt={blog.published_at}
                             title={title}
                             language={language}
                         />
@@ -268,13 +270,6 @@ const DetBlogs = ({ blog, language = "bn", onLanguageChange }) => {
                                 {title}
                             </h2>
                         )}
-
-                        <div
-                            aria-hidden="true"
-                            className="print-only blog-print-watermark"
-                        >
-                            <span>Eshrak G · e.veringroup.com</span>
-                        </div>
 
                         <div
                             className={`print-hidden ${
@@ -331,7 +326,9 @@ const DetBlogs = ({ blog, language = "bn", onLanguageChange }) => {
 
                         <BlogPrintAuthor
                             authorName={authorName}
-                            socialLinks={socialLinks}
+                            designation={blog.staff?.designation}
+                            language={language}
+                            portfolioUrl={portfolioUrl}
                         />
                     </motion.div>
 

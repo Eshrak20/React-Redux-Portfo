@@ -1,6 +1,7 @@
 
 import CumButton from "@/components/CumButton/CumButton";
 import Title from "@/components/Title/Title";
+import { formatDisplayDate } from "@/utils/dateUtils";
 import TestimonialCard from "./TestimonialCard";
 
 import {
@@ -120,20 +121,6 @@ const TestimonialSection = ({ testimonial = [] }) => {
     });
 
     setActiveIndex(nextIndex);
-  };
-
-  const formatDate = (dateString) => {
-    if (!dateString) return "Date unavailable";
-
-    const date = new Date(dateString);
-
-    if (Number.isNaN(date.getTime())) return "Date unavailable";
-
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
   };
 
   const renderStars = (rating) => {
@@ -443,7 +430,7 @@ const TestimonialSection = ({ testimonial = [] }) => {
 
                       <span className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                         <Calendar className="h-3.5 w-3.5" />
-                        {formatDate(selectedTestimonial.created_at)}
+                        {formatDisplayDate(selectedTestimonial.created_at, { month: "long" })}
                       </span>
                     </div>
                   </div>

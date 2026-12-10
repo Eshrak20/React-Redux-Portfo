@@ -69,7 +69,7 @@ const MobileBanner = () => {
             SOFTWARE
           </span>
           <span className="block text-primary text-[clamp(2.7rem,12vw,4.5rem)]">
-            DEVELOPER
+            ENGINEER
           </span>
         </h1>
       </div>
@@ -77,13 +77,10 @@ const MobileBanner = () => {
       {/* Description */}
       <p className="mt-4 max-w-lg text-sm sm:text-base leading-relaxed text-muted-foreground">
         <span className="font-semibold text-primary">
-          Glad you made it! 👋
+          I’m Tashrif Hasan Jilan Eshrak (Eshrak G).
         </span>{" "}
-        Welcome to Eshrak's Digital Notebook. I enjoy building web
-        applications with{" "}
-        <span className="font-semibold text-primary">
-          MERN, Laravel, Filament, and Medusa.js.
-        </span>
+        I’m a full-stack developer in Dhaka, Bangladesh. I build REST APIs with Laravel and PHP,
+        admin panels with Filament, and web applications with React.
       </p>
 
       {/* Typewriter */}
@@ -155,21 +152,17 @@ const DesktopBanner = () => {
               </span>
 
               <span className="block whitespace-nowrap text-primary text-[54px] lg:text-[60px] xl:text-[72px] 2xl:text-[82px]">
-                DEVELOPER
+                ENGINEER
               </span>
             </h1>
           </div>
 
           <p className="max-w-xl text-muted-foreground text-[17px] lg:text-lg xl:text-xl leading-relaxed">
             <span className="font-semibold text-primary">
-              Glad you made it! 👋
+              I’m Tashrif Hasan Jilan Eshrak (Eshrak G).
             </span>{" "}
-            Congratulations—you've officially found Eshrak's Digital
-            Notebook. What started as curiosity about how computers work
-            somehow turned into building web applications with{" "}
-            <span className="font-semibold text-primary">
-              MERN, Laravel, Filament, and Medusa.js.
-            </span>
+            I’m a full-stack developer in Dhaka, Bangladesh. I build REST APIs with Laravel and PHP,
+            admin panels with Filament, and web applications with React.
           </p>
 
           <SocialIcons

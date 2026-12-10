@@ -1,14 +1,7 @@
 import { getProjectImage } from "@/utils/projectUtils";
+import { getYouTubeId } from "@/utils/mediaUtils";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
-
-const getYouTubeId = (value) =>
-  String(value ?? "").match(
-    /(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|live\/|watch\?v=))([\w-]{11})/,
-  )?.[1] ??
-  (/^[\w-]{11}$/.test(String(value ?? "").trim())
-    ? String(value).trim()
-    : "");
 
 const ProjectHeroMedia = ({ project }) => {
   const gallery =

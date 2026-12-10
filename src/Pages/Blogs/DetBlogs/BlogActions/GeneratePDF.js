@@ -4,7 +4,8 @@ import { drawCoverPage } from "./pdfCover";
 import { drawFooter } from "./pdfFooter";
 import { drawHeader } from "./pdfHeader";
 
-import { renderContent, stripHtml } from "./pdfContent";
+import { renderContent } from "./pdfContent";
+import { stripHtml } from "@/utils/textUtils";
 
 /**
  * Download image

@@ -1,25 +1,12 @@
 
 import { Calendar, ChevronRight, Quote, Star, User } from "lucide-react";
+import { formatDisplayDate } from "@/utils/dateUtils";
 
 const TestimonialCard = ({
   item,
   isHomePage,
   onClick,
 }) => {
-  const formatDate = (dateString) => {
-    if (!dateString) return "Date unavailable";
-
-    const date = new Date(dateString);
-
-    if (Number.isNaN(date.getTime())) return "Date unavailable";
-
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  };
-
   const rating = Math.min(5, Math.max(0, Number(item.star) || 0));
   const photos = Array.isArray(item.images) ? item.images : [];
 
@@ -75,7 +62,7 @@ const TestimonialCard = ({
 
           <div className="mt-1.5 flex items-center gap-1.5 text-xs text-gray-400">
             <Calendar className="h-3.5 w-3.5" />
-            {formatDate(item.created_at)}
+            {formatDisplayDate(item.created_at)}
           </div>
         </div>
       </div>

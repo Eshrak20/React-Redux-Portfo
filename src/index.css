@@ -293,159 +293,89 @@
 ======================================== */
 
 @media print {
-  @page {
-    size: A4;
+  @page blog-article {
+    size: auto;
     margin: 0;
+    @top-left { content: none; }
+    @top-center { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
   }
 
-  html,
-  body,
-  #root {
+  /* Keep the article in normal flow so margins repeat on every sheet. */
+  body:has(.blog-print-area) { page: blog-article; }
+  body :has(.blog-print-area), .blog-print-area, .blog-print-area > div:not(.print-hidden) {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
     min-height: 0 !important;
-    width: 100% !important;
+    overflow: visible !important;
     margin: 0 !important;
     padding: 0 !important;
-    background: #fff !important;
-    color: #111827 !important;
-  }
-
-  body * {
-    visibility: hidden !important;
-  }
-
-  .blog-print-area,
-  .blog-print-area * {
-    visibility: visible !important;
-  }
-
-  .blog-print-area {
-    position: absolute !important;
-    inset: 0 auto auto 0 !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 16mm 16mm 22mm !important;
-    overflow: visible !important;
-    background: #fff !important;
-    color: #111827 !important;
+    border: 0 !important;
+    background: white !important;
     box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
-
-  .blog-print-area .print-hidden {
-    display: none !important;
+  :is(body, body *):has(.blog-print-area) > :not(.blog-print-area):not(:has(.blog-print-area)),
+  .blog-print-area .print-hidden { display: none !important; }
+  .blog-print-area .print-only { display: block !important; }
+  .blog-print-area { color: #172731; }
+  /* No vertical page margins for the browser URL or page counter.
+     Clone the article padding instead, including on continuation sheets. */
+  article.blog-print-area {
+    padding: 17mm 19mm !important;
+    isolation: isolate;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
-
-  .blog-print-area .print-only {
-    display: block !important;
+  .blog-print-area > div:not(.print-hidden) {
+    isolation: isolate;
+    background: transparent !important;
   }
-
-  .blog-print-header {
-    position: relative;
-    z-index: 2;
-    margin-bottom: 1.5rem;
-    color: #111827 !important;
-  }
-
-  .blog-print-header h1 {
-    margin: 0;
-    color: #0f172a !important;
-    font-size: 22pt;
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
-  .blog-print-watermark {
-    position: fixed !important;
-    z-index: 1;
-    top: 42%;
+  article.blog-print-area::before {
+    content: "Eshrak G · e.veringroup.com";
+    position: fixed;
+    top: 48%;
     left: 50%;
-    display: block !important;
-    width: max-content;
     transform: translate(-50%, -50%) rotate(-32deg);
-    color: rgb(15 23 42 / 7%) !important;
-    font-size: 26pt;
-    font-weight: 700;
+    z-index: -1;
     white-space: nowrap;
-    pointer-events: none;
-  }
-
-  .blog-print-author {
-    break-before: page;
-    page-break-before: always;
-    border-top: 2px solid #e2e8f0;
-    padding-top: 1rem;
-    color: #334155 !important;
-  }
-
-  .blog-print-author h2 {
-    margin-bottom: 1rem;
-    color: #0f172a !important;
-    font-size: 22pt;
-  }
-
-  .blog-print-author-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    margin-top: 1.25rem;
-    font-size: 10pt;
-  }
-
-  .blog-print-author-links a {
-    color: #334155 !important;
-    text-decoration: underline !important;
-  }
-
-  .blog-print-area .blog-article-content > p:first-of-type::first-letter {
-    color: #0f172a !important;
-  }
-
-  .blog-print-area .text-muted-foreground {
-    color: #475569 !important;
-  }
-
-  .blog-print-area [class*="text-foreground"] {
-    color: #111827 !important;
-  }
-
-  .blog-print-area img {
-    max-width: 100%;
-    break-inside: avoid;
-  }
-
-  .blog-print-area h1,
-  .blog-print-area h2,
-  .blog-print-area h3,
-  .blog-print-area figure,
-  .blog-print-area blockquote {
-    break-after: avoid;
-    break-inside: avoid;
-  }
-
-  .blog-print-area p,
-  .blog-print-area li {
-    orphans: 3;
-    widows: 3;
-  }
-
-  .blog-print-area table,
-  .blog-print-area pre {
-    max-width: 100%;
-    overflow: visible !important;
-  }
-
-  .blog-print-area .overflow-x-auto {
-    overflow: visible !important;
-  }
-
-  .blog-print-area pre {
-    white-space: pre-wrap !important;
-    overflow-wrap: anywhere;
-  }
-
-  * {
-    -webkit-print-color-adjust: exact;
+    color: #244e46;
+    opacity: .15;
+    font: 700 28pt/1 sans-serif;
     print-color-adjust: exact;
   }
+  .blog-print-header {
+    border-top: 2pt solid #23594f;
+    border-bottom: .6pt solid #99aaa5;
+    padding: 4mm 0;
+    margin-bottom: 7mm;
+    break-after: avoid;
+  }
+  .blog-print-kicker { color: #23594f; font: bold 9pt/1.5 sans-serif; letter-spacing: .05em; }
+  .blog-print-header h1 { font-size: 26pt; line-height: 1.2; font-weight: 700; margin: 3mm 0; }
+  .blog-print-header p, .blog-print-author p { font-size: 10pt; line-height: 1.5; }
+  .blog-print-author { border-top: 1pt solid #23594f; margin-top: 9mm; padding-top: 4mm; break-inside: avoid; }
+  .blog-print-author h2 { font-size: 16pt; font-weight: bold; margin: 1mm 0; }
+  .blog-print-author a { font-size: 9pt; text-decoration: underline; color: #23594f; }
+  .blog-print-cv { break-before: page; margin: 0; border-top-width: 2pt; }
+  .blog-print-cv h2 { font-size: 29pt; line-height: 1.15; margin: 4mm 0; }
+  .blog-print-cv h3 { margin: 7mm 0 2mm; font-size: 13pt; font-weight: 700; color: #23594f; }
+  .blog-print-cv p, .blog-print-cv a { font-size: 12pt; line-height: 1.55; }
+  .blog-print-area .blog-article-content { font-size: 11pt; line-height: 1.6; }
+  .blog-print-area .blog-article-content :is(p, li, strong, em, th, td, h1, h2, h3, code),
+  .blog-print-area :is(aside, aside h2, li) { color: #172731 !important; background: transparent !important; }
+  .blog-print-area .blog-article-content p { margin: 0 0 3mm; }
+  .blog-print-area :is(p, li) { orphans: 3; widows: 3; }
+  .blog-print-area :is(h1,h2,h3,h4) { break-after: avoid; }
+  .blog-print-area img { max-width: 100%; max-height: 180mm; object-fit: contain; break-inside: avoid; }
+  .blog-print-area table { min-width: 0 !important; width: 100%; overflow-wrap: anywhere; }
+  .blog-print-area :is(pre, pre code) { white-space: pre-wrap !important; overflow-wrap: anywhere; }
+  .blog-print-area :is(pre, .overflow-x-auto) { overflow: visible !important; }
 }

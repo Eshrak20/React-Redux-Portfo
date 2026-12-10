@@ -1,10 +1,12 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router";
+import { useGetDetailProjectsQuery } from "../../redux/api/projectApi";
+import { projectMetadata } from "./projectMetadata";
+import { matchPath, useLocation } from "react-router";
 
 const SITE_URL = "https://e.veringroup.com";
-const DEFAULT_TITLE = "Eshrak G | Web Developer in Bangladesh | Laravel & PHP Developer";
+const DEFAULT_TITLE = "Eshrak G | Software Engineer & Laravel Backend Developer";
 const DEFAULT_DESCRIPTION =
-  "Eshrak G is a Full-Stack Web Developer in Bangladesh specializing in Laravel, PHP, React, and business application development. Building e-commerce platforms, Hajj & Umrah travel management systems, booking solutions, and scalable web applications.";
+  "I'm Tashrif Hasan Jilan Eshrak, a Software Engineer and Full-Stack Developer from Dhaka, Bangladesh. I build web applications, REST APIs, and scalable solutions using Laravel, PHP, React, and JavaScript.";
 const KNOWS_ABOUT = [
   "Web Application Development",
   "Full Stack Development",
@@ -52,8 +54,12 @@ function upsertLink(rel, href) {
 export default function SEO() {
   const { pathname } = useLocation();
 
+  const slug = matchPath("/projects/:slug", pathname)?.params.slug;
+  const { currentData } = useGetDetailProjectsQuery(slug, { skip: !slug });
+  const project = currentData?.data;
+
   useEffect(() => {
-    const [title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION] = PAGE_METADATA[pathname] || [];
+    const [title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION] = project ? projectMetadata(project) : PAGE_METADATA[pathname] || [];
     const canonicalUrl = `${SITE_URL}${pathname === "/" ? "/" : pathname}`;
 
     document.title = title;
@@ -70,9 +76,10 @@ export default function SEO() {
       "@type": "Person",
       name: "Eshrak G",
       url: SITE_URL,
-      jobTitle: "Full-Stack Web Developer",
+      alternateName: "Tashrif Hasan Jilan Eshrak",
+      jobTitle: "Software Engineer & Full-Stack Developer",
       description: DEFAULT_DESCRIPTION,
-      address: { "@type": "PostalAddress", addressCountry: "BD" },
+      address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
       knowsAbout: KNOWS_ABOUT,
       sameAs: ["https://www.facebook.com/eshrakg62"],
     };
@@ -85,7 +92,7 @@ export default function SEO() {
       document.head.appendChild(schemaElement);
     }
     schemaElement.textContent = JSON.stringify(schema);
-  }, [pathname]);
+  }, [pathname, project]);
 
   return null;
 }

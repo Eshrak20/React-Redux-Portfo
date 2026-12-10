@@ -1,4 +1,5 @@
 import { COLORS, PAGE } from "./pdfHelpers";
+import { stripHtml } from "@/utils/textUtils";
 
 /**
  * Beautiful Cover Page
@@ -180,12 +181,3 @@ export const drawCoverPage = async (doc, blog) => {
   doc.addPage();
 };
 
-function stripHtml(html = "") {
-  return html
-    .replace(/<[^>]*>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .trim();
-}

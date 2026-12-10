@@ -2,7 +2,9 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'path'; // <-- required for alias
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+
+import { projectMetadata } from './src/components/SEO/projectMetadata.js';
 
 const SITE_URL = 'https://e.veringroup.com';
 
@@ -81,7 +83,44 @@ function createRssFeed(blogs) {
 `;
 }
 
-function createSitemap(blogs) {
+async function getProjects(apiUrl) {
+  const projects = [];
+  if (!apiUrl) return projects;
+  try {
+    for (let page = 1; ; page++) {
+      const url = new URL(apiUrl.replace(/\/+$/, '') + '/projects');
+      url.search = new URLSearchParams({ page, per_page: 100 });
+      const response = await fetch(url, { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const { data, meta } = await response.json();
+      projects.push(...data.filter(project => project.slug && !['.', '..'].includes(project.slug)));
+      if (!data.length || page >= (meta?.last_page || 1)) break;
+    }
+  } catch (error) {
+    console.warn('Project SEO entries could not all be loaded:', error.message);
+  }
+  return projects;
+}
+
+async function writeProjectPages(directory, projects) {
+  const template = await readFile(path.join(directory, 'index.html'), 'utf8');
+  for (const project of projects) {
+    const slug = encodeURIComponent(project.slug);
+    const canonical = SITE_URL + '/projects/' + slug;
+    const [title, description] = projectMetadata(project).map(escapeXml);
+    const page = template
+      .replace(/<title>.*?<\/title>/, () => '<title>' + title + '</title>')
+      .replace(/((?:name|property)="(?:og:title|twitter:title)" content=")[^"]*/g, (_, prefix) => prefix + title)
+      .replace(/((?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*/g, (_, prefix) => prefix + description)
+      .replace(/(rel="canonical" href="|property="og:url" content=")[^"]*/g, (_, prefix) => prefix + escapeXml(canonical))
+      .replace(/<link rel="amphtml"[^>]*>/, '');
+    const folder = path.join(directory, 'projects', slug);
+    await mkdir(folder, { recursive: true });
+    await writeFile(path.join(folder, 'index.html'), page);
+  }
+}
+
+function createSitemap(blogs, projects) {
   const routes = [
     '/',
     '/about',
@@ -95,6 +134,7 @@ function createSitemap(blogs) {
     '/certifications',
   ];
   const urls = [
+    ...projects.map(project => SITE_URL + "/projects/" + encodeURIComponent(project.slug)),
     ...routes.map((route) => `${SITE_URL}${route}`),
     ...blogs
       .filter((blog) => blog?.slug)
@@ -110,11 +150,12 @@ ${urls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`).join('\n')}
 
 function seoAssetsPlugin(apiUrl) {
   async function writeSeoAssets(directory) {
-    const blogs = await getPublishedBlogs(apiUrl);
+    const [blogs, projects] = await Promise.all([getPublishedBlogs(apiUrl), getProjects(apiUrl)]);
     await mkdir(directory, { recursive: true });
     await Promise.all([
       writeFile(path.join(directory, 'feed.xml'), createRssFeed(blogs)),
-      writeFile(path.join(directory, 'sitemap.xml'), createSitemap(blogs)),
+      writeFile(path.join(directory, 'sitemap.xml'), createSitemap(blogs, projects)),
+      writeProjectPages(directory, projects),
     ]);
   }
 

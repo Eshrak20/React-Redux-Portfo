@@ -1,4 +1,5 @@
 import { COLORS, PAGE } from "./pdfHelpers";
+import { stripHtml } from "@/utils/textUtils";
 
 const LEFT = PAGE.margin;
 const RIGHT = PAGE.width - PAGE.margin;
@@ -6,23 +7,6 @@ const MAX_WIDTH = RIGHT - LEFT;
 
 const TOP_MARGIN = 48;
 const BOTTOM_MARGIN = 30;
-
-/**
- * Remove HTML Tags
- */
-export const stripHtml = (html = "") => {
-  return html
-    .replace(/<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<\/?[^>]+(>|$)/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .trim();
-};
 
 /**
  * Decode HTML

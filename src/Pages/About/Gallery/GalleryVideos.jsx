@@ -1,12 +1,8 @@
 import SectionHeader from "@/components/SectionHeader/SectionHeader";
+import { getYouTubeId, isYouTubeId } from "@/utils/mediaUtils";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, VolumeX, X } from "lucide-react";
 import { useMemo, useState } from "react";
-
-const getVideoId = (value) => {
-  const video = String(value ?? "").trim();
-  return video.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|live\/|watch\?v=))([\w-]{11})/)?.[1] ?? video;
-};
 
 const VideoPreview = ({ videoId, title, isPreviewing }) => {
   if (!isPreviewing) {
@@ -33,8 +29,8 @@ const VideoPreview = ({ videoId, title, isPreviewing }) => {
 
 const GalleryVideoCard = ({ video, onOpen }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-  const videoId = getVideoId(video.video_id);
-  const isValid = /^[\w-]{11}$/.test(videoId);
+  const videoId = getYouTubeId(video.video_id);
+  const isValid = isYouTubeId(videoId);
 
   if (!isValid) return null;
 
@@ -83,7 +79,7 @@ const GalleryVideos = ({ galleryVideoData = [], pageSize = 3 }) => {
   const [selectedVideo, setSelectedVideo] = useState(null);
 
   const videos = useMemo(
-    () => galleryVideoData.filter((video) => /^[\w-]{11}$/.test(getVideoId(video.video_id))),
+    () => galleryVideoData.filter((video) => isYouTubeId(getYouTubeId(video.video_id))),
     [galleryVideoData],
   );
 

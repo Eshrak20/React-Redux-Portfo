@@ -1,19 +1,9 @@
-/**
- * Remove HTML tags and return a short excerpt.
- */
+import { stripHtml } from "@/utils/textUtils";
+
 export const getExcerpt = (html = "", limit = 120) => {
   if (!html) return "";
 
-  const text = html
-      .replace(/<[^>]*>/g, " ")
-      .replace(/&nbsp;/gi, " ")
-      .replace(/&amp;/gi, "&")
-      .replace(/&lt;/gi, "<")
-      .replace(/&gt;/gi, ">")
-      .replace(/&quot;/gi, '"')
-      .replace(/&#39;/gi, "'")
-      .replace(/\s+/g, " ")
-      .trim();
+  const text = stripHtml(html);
 
   return text.length > limit
       ? `${text.slice(0, limit).trim()}...`
